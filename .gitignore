@@ -1,0 +1,9 @@
+# Śmieci systemowe
+.DS_Store
+
+# Klucze i sekrety — nigdy do repozytorium
+.env
+.env.*
+
+# references/: szkice, notatki i opinie zostają tylko lokalnie
+references/

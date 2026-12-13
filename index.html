@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- NAZWA: „Sellwis” robocza — do potwierdzenia (szyld: „Cellwis”). Zmiana: wszystkie wystąpienia — grep -n Sellwis. -->
+  <title>Sellwis – serwis telefonów, GSM i ksero | Łódź Teofilów</title>
+  <meta name="description" content="Serwis telefonów, akcesoria GSM, ksero i druk na Teofilowie. Odwiedź Sellwis przy ul. Traktorowej 56 w Łodzi.">
+  <meta name="theme-color" content="#2B3036">
+  <!-- WERSJA TESTOWA: noindex = Google nie pokaże strony w wynikach. Usunąć przed prawdziwą publikacją. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=68">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobilePhoneStore",
+    "name": "Sellwis",
+    "description": "Serwis telefonów, akcesoria GSM, ksero i druk na Teofilowie.",
+    "telephone": "+48609701055",
+    "email": "sellwis.gsm2ksero@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Traktorowa 56",
+      "postalCode": "91-129",
+      "addressLocality": "Łódź",
+      "addressCountry": "PL"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 51.7893729, "longitude": 19.3923405 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "17:00" }
+    ],
+    "sameAs": ["https://www.facebook.com/p/Sellwis-Teofil%C3%B3w-100077740282449/"]
+  }
+  </script>
+</head>
+<body>
+
+<!-- Ikony (własne, liniowe) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4.5c0-.8.7-1.5 1.5-1.5h2l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 12l4 1.5v2c0 .8-.7 1.5-1.5 1.5A14.5 14.5 0 0 1 5 4.5Z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5Z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <!-- ikony usług -->
+    <symbol id="s-screen" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M19 8h10"/><path d="m21 17 4 5-3 4 5 6"/><path d="m25 22 4-2"/></symbol>
+    <symbol id="s-battery" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><rect x="19" y="15" width="10" height="18" rx="1.5"/><path d="M22 12h4M20 27h8M20 22h8"/></symbol>
+    <symbol id="s-plug" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="30" rx="4"/><path d="M20 38h8v6h-8z"/><path d="M22 34v4M26 34v4M21 30h6"/></symbol>
+    <symbol id="s-drop" viewBox="0 0 48 48"><rect x="15" y="10" width="20" height="34" rx="4"/><path d="M10 4s-4 5-4 7.5a4 4 0 0 0 8 0C14 9 10 4 10 4Z"/><path d="M19 30c2 1.5 4 1.5 6 0s4-1.5 6 0M19 36c2 1.5 4 1.5 6 0s4-1.5 6 0"/></symbol>
+    <symbol id="s-shield" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M9 10h30" stroke-dasharray="3 3"/><path d="m18 26 4 4 8-9"/></symbol>
+    <symbol id="s-print" viewBox="0 0 48 48"><path d="M14 18V6h16l4 4v8"/><rect x="6" y="18" width="36" height="16" rx="3"/><path d="M14 28h20v14H14z"/><path d="M18 33h12M18 37h8"/><circle cx="36" cy="23" r="1.2"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="nav" id="top">
+  <!-- Pasek godzin nad menu (przykleja się razem z menu). GODZINY: sobota tylko do świąt — po świętach zmienić też tutaj. -->
+  <div class="topbar">
+    <p class="wrap topbar__inner"><svg aria-hidden="true"><use href="#i-clock"/></svg><span class="topbar__lbl">Godziny otwarcia:</span>
+      <span>pon.–pt. 10<i>:00</i>–17<i>:00</i></span><span>sob. 10<i>:00</i>–13<i>:00</i> <small>(do świąt)</small></span><span>niedz. nieczynne</span></p>
+  </div>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Sellwis — strona główna">
+      <span class="brand__mark" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+      <span class="brand__name">Sellwis</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg><span class="sr">Menu</span>
+    </button>
+    <nav class="nav__menu" id="menu" aria-label="Główna">
+      <a href="#oferta">Oferta</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#faq">Częste pytania</a>
+      <a href="#o-nas">Jak do nas trafić</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn btn--lime btn--sm" href="tel:+48609701055"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tresc">
+
+  <!-- 02 HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <!-- Kształt hero: ostre ukośne cięcie z zaokrąglonym narożnikiem (romb), osobno desktop i mobile -->
+    <svg class="hero__bg hero__bg--desk" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H1440V330L372 724Q206 790 132 652L0 404Z"/>
+    </svg>
+    <svg class="hero__bg hero__bg--mob" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H400V430L128 762Q92 784 70 748L0 612Z"/>
+    </svg>
+    <!-- Zdjęcie naprawy jako „duch” na grafitowym tle (10% krycia), przycięte do kształtu hero maską w CSS -->
+    <div class="hero__photo" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <ul class="hero__place" aria-label="Nasze punkty">
+          <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Łódź, Teofilów</li>
+          <li>Aleksandrów Łódzki</li>
+        </ul>
+        <!-- NAGŁÓWEK — wersja zapasowa do pokazania klientowi: „Zepsuty telefon to nic.” -->
+        <h1 id="hero-h">Naprawimy, zanim zdążysz się zmartwić.</h1>
+        <p class="hero__lead">Serwis telefonów, akcesoria i ksero. <br>Uczciwa diagnoza, wiele napraw od ręki.</br></p>
+        <div class="hero__cta">
+          <a class="btn btn--lime" href="#oferta">Poznaj ofertę</a>
+          <a class="btn btn--ghost" href="tel:+48609701055"><svg aria-hidden="true"><use href="#i-phone"/></svg>609 701 055</a>
+        </div>
+      </div>
+
+      <!-- Telefon zbudowany w CSS/SVG: pęknięcia znikają po załadowaniu. ZDJĘCIE: docelowo można zastąpić realnym PNG/WebP bez tła. -->
+      <div class="hero__device" aria-hidden="true">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="lock">
+              <span class="lock__time">10:00</span>
+              <span class="lock__date">otwarte do 17:00</span>
+              <div class="lock__note">
+                <span class="lock__app"><svg><use href="#i-phone"/></svg></span>
+                <span><b>Sellwis</b><br>Telefon gotowy do odbioru</span>
+              </div>
+            </div>
+            <svg class="cracks" viewBox="0 0 300 620" preserveAspectRatio="none">
+              <path d="M205 140 L170 210 L188 260 L140 330 L160 380 L110 470 L125 540"/>
+              <path d="M170 210 L240 250 L262 320"/>
+              <path d="M188 260 L95 250 L40 290"/>
+              <path d="M140 330 L215 400 L230 470"/>
+              <path d="M160 380 L70 410"/>
+              <path d="M205 140 L250 95 L270 40"/>
+              <path d="M205 140 L150 90 L120 30"/>
+              <circle cx="205" cy="140" r="10"/>
+            </svg>
+            <span class="scan"></span>
+          </div>
+          <span class="phone__notch"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 KATEGORIE — grafiki PNG bez tła (oryginały w references/), pełne krycie -->
+  <section class="cats" aria-label="Kategorie usług">
+    <div class="wrap">
+      <div class="cats__row">
+        <a class="cat cat--gsm" href="#oferta" data-open="g-serwis">
+          <img class="cat__art" src="img/cat-serwis.webp?v=5" alt="" loading="lazy" decoding="async">
+          <span class="cat__body"><span class="cat__title">Serwis GSM</span><span class="cat__text">Ekrany, baterie, ładowanie</span></span>
+        </a>
+        <a class="cat cat--acc" href="#oferta" data-open="g-akcesoria">
+          <img class="cat__art" src="img/cat-akcesoria.webp?v=5" alt="" loading="lazy" decoding="async">
+          <span class="cat__body"><span class="cat__title">Akcesoria</span><span class="cat__text">Doposaż swój telefon</span></span>
+        </a>
+        <a class="cat cat--copy" href="#oferta" data-open="g-ksero">
+          <img class="cat__art" src="img/cat-ksero.webp?v=5" alt="" loading="lazy" decoding="async">
+          <span class="cat__body"><span class="cat__title">Ksero i druk</span><span class="cat__text">Wydruki, kopie, skany</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 OFERTA -->
+  <section class="offer" id="oferta" aria-labelledby="oferta-h">
+    <svg class="blob blob--left" viewBox="0 0 400 600" aria-hidden="true"><path d="M0 40C120 0 260 60 300 180S260 420 160 500 0 600 0 600Z"/></svg>
+    <div class="wrap">
+      <div class="offer__grid">
+        <div class="offer__head">
+          <h2 id="oferta-h">Jak możemy pomóc?</h2>
+          <p>Najczęstsze sprawy, z którymi do nas przychodzicie. Nie widzisz swojej? Zadzwoń i zapytaj, chętnie doradzimy.</p>
+          <a class="btn btn--lime offer__cta" href="tel:+48609701055"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń i zapytaj</a>
+        </div>
+        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-screen"/></svg><h3>Pęknięty ekran?</h3><p>Wymieniamy wyświetlacze, także w iPhone’ach.</p></div>
+        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-battery"/></svg><h3>Słaba bateria?</h3><p>Wymiana baterii.</p></div>
+        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-plug"/></svg><h3>Nie ładuje?</h3><p>Czyszczenie i naprawa gniazda ładowania.</p></div>
+        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-drop"/></svg><h3>Zalany telefon</h3><p>Czyszczenie i naprawa.</p></div>
+        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-shield"/></svg><h3>Szkła i folie</h3><p>Dobierzemy ochronę i zamontujemy na miejscu.</p></div>
+        <div class="svc svc--copy"><svg class="svc__ico" aria-hidden="true"><use href="#s-print"/></svg><h3>Ksero i druk</h3><p>A4 i A3, czarno-biały i kolor.</p></div>
+      </div>
+
+      <div class="groups">
+        <div class="group group--gsm" id="g-serwis" tabindex="-1">
+          <h3 class="group__title">Serwis GSM</h3>
+          <ul>
+            <li>Wymiana ekranu i baterii</li>
+            <li>Naprawa gniazda ładowania</li>
+            <li>Zalane telefony, czyszczenie i naprawa</li>
+            <li>Przenoszenie danych na nowy telefon</li>
+            <li>Montaż szkieł i folii ochronnych</li>
+          </ul>
+        </div>
+        <div class="group group--acc" id="g-akcesoria" tabindex="-1">
+          <h3 class="group__title">Akcesoria</h3>
+          <ul>
+            <li>Szkła hartowane i folie</li>
+            <li>Etui, futerały i pokrowce</li>
+            <li>Ładowarki sieciowe i samochodowe, kable</li>
+            <li>Uchwyty samochodowe</li>
+            <li>Słuchawki bezprzewodowe i przewodowe</li>
+          </ul>
+        </div>
+        <div class="group group--copy" id="g-ksero" tabindex="-1">
+          <h3 class="group__title">Ksero i druk</h3>
+          <ul>
+            <li>Druk czarno-biały i kolorowy, A4 i A3</li>
+            <li>Ksero i skanowanie</li>
+            <li>Bindowanie i laminowanie A4</li>
+            <li><sup>*</sup>Pliki do druku wyślij na <a href="mailto:sellwis.gsm2ksero@gmail.com">sellwis.gsm2ksero@gmail.com</a></li>
+          </ul>
+        </div>
+        <p class="groups__note"><sup>*</sup><span>Nie przygotowujemy plików ani projektów graficznych.</span></p>
+      </div>
+      <!-- CENNIK: dodać po otrzymaniu aktualnych cen od właściciela (cennik ksero z FB jest z 2022 r.) -->
+    </div>
+  </section>
+
+  <!-- 06 OPINIE — js/main.js wczytuje data/reviews.json i buduje z niego karty (tylko imię, kółko z inicjałem).
+       Poniższe streszczenia to zapas, gdy pliku brak. Wzór karty generowanej przez JS:
+       <li class="rv"><div class="rv__who"><span class="rv__ava" aria-hidden="true">E</span><div><strong class="rv__name">Elwira</strong>
+       <span class="rv__meta"><span class="stars" role="img" aria-label="Ocena 5 na 5">★★★★★</span> · <span class="rv__date">październik 2026</span></span></div></div>
+       <p class="rv__text">Tekst opinii…</p></li> -->
+  <section class="reviews" id="opinie" aria-labelledby="opinie-h">
+    <div class="wrap">
+      <div class="reviews__head">
+        <h2 id="opinie-h">Co mówią nasi klienci?</h2>
+        <a class="score" href="https://www.google.com/maps/place/Serwis+telefon%C3%B3w+ksero+Teofil%C3%B3w+Sellwis/@51.7893762,19.3897656,17z/data=!3m1!4b1!4m6!3m5!1s0x471bb56c42b5ed71:0x5e639445b4f735cc!8m2!3d51.7893729!4d19.3923405!16s%2Fg%2F11rtf5sj6x" target="_blank" rel="noopener">
+          <span class="score__num">5,0</span>
+          <span class="score__meta"><span class="stars" aria-hidden="true">★★★★★</span><span class="score__count">187 opinii w Google</span><!-- nadpisywane z reviews.json --><span class="score__link">Przeczytaj opinie</span></span>
+        </a>
+      </div>
+    </div>
+    <div class="carousel" data-carousel>
+      <ul class="carousel__track" tabindex="0" aria-label="Za co chwalą nas klienci">
+        <li class="rv"><h3>Uczciwie</h3><p>Klienci piszą, że zamiast drogiej wymiany nieraz wystarczyła prosta, tania naprawa.</p></li>
+        <li class="rv"><h3>Fachowo</h3><p>W opiniach wraca zdanie, że „nie ma rzeczy niemożliwych”, od rozbitych ekranów po przeniesienie danych z rozbitego telefonu.</p></li>
+        <li class="rv"><h3>Życzliwie</h3><p>Najwięcej pochwał zbiera miła, cierpliwa obsługa i dobra rada przy wyborze.</p></li>
+        <li class="rv"><h3>W dobrej cenie</h3><p>Przystępne ceny to jeden z najczęstszych powodów, dla których klienci wracają.</p></li>
+        <li class="rv"><h3>Szybko</h3><p>Sprawna obsługa to kolejna rzecz, którą klienci często podkreślają w opiniach.</p></li>
+        <li class="rv"><h3>Także po angielsku</h3><p>We speak English. Klienci z zagranicy chwalą płynną obsługę po angielsku.</p></li>
+      </ul>
+      <div class="carousel__ctrl">
+        <button type="button" class="round" data-prev aria-label="Poprzednia"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <div class="dots" aria-hidden="true"></div>
+        <button type="button" class="round" data-next aria-label="Następna"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <!-- Wypełniane z reviews.json: „38 z 187 opinii z Google” + link do wszystkich -->
+      <p class="reviews__note" hidden><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><span class="reviews__shown"></span> z <span class="reviews__total"></span> z Google.</span> <a class="reviews__all" href="#" target="_blank" rel="noopener">Zobacz wszystkie</a></p>
+    </div>
+  </section>
+
+  <!-- 07 FAQ — odpowiedzi tylko z potwierdzonych danych -->
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <svg class="blob blob--right" viewBox="0 0 400 600" aria-hidden="true"><path d="M0 40C120 0 260 60 300 180S260 420 160 500 0 600 0 600Z"/></svg>
+    <div class="wrap faq__grid">
+      <h2 id="faq-h">Pytania, które słyszymy najczęściej</h2>
+      <div class="faq__list">
+        <details><summary>Ile kosztuje naprawa?</summary><p>To zależy od modelu i usterki. Zadzwoń pod <a href="tel:+48609701055">609 701 055</a> albo wpadnij, a powiemy, ile to będzie kosztować.</p></details>
+        <details><summary>Czy naprawiacie zalane telefony?</summary><p>Tak. Rozbieramy telefon i ręcznie czyścimy tylko zalane elementy, krok po kroku. To wolniejsze, ale dużo bezpieczniejsze dla Twojego telefonu.</p></details>
+        <details><summary>W jakim formacie wysłać plik do druku?</summary><p>W PDF, na adres <a href="mailto:sellwis.gsm2ksero@gmail.com">sellwis.gsm2ksero@gmail.com</a>. Nie przygotowujemy plików ani projektów graficznych.</p></details>
+        <details><summary>Czy drukujecie w A3?</summary><p>Tak, czarno-biało i w kolorze. Bindowanie i laminowanie robimy w formacie A4.</p></details>
+        <details><summary>Czy założycie szkło na miejscu?</summary><p>Tak. Pomożemy dobrać szkło albo folię i od razu je zamontujemy.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ODWIEDŹ NAS — kafelek na każdy punkt: adres, budynek (= przycisk trasy w Google Maps), mapa Google.
+       ZDJĘCIE: ilustracje budynków to miejsce na prawdziwe zdjęcia witryn. -->
+  <section class="about" id="o-nas" aria-labelledby="o-nas-h">
+    <div class="wrap">
+      <div class="about__head">
+        <h2 id="o-nas-h">Odwiedź nas w jednym z dwóch punktów.</h2>
+        <p>Kliknij ten, który masz bliżej, a wyznaczymy trasę.</p>
+      </div>
+      <!-- Każdy punkt to jeden kafelek: adres na górze, budynek (= przycisk trasy), pod nim mapa Google (iframe — cookies Google!) -->
+      <div class="places">
+        <article class="spot">
+          <div class="spot__label">
+            <p class="spot__area">Łódź, Teofilów</p>
+            <h3 class="spot__addr">ul. Traktorowa 56</h3>
+            <p class="spot__hint"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Pawilon obok Empiku i Action.</span></p>
+          </div>
+          <a class="spot__tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Traktorowa+56%2C+91-129+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener" aria-label="Wyznacz trasę w Google Maps: ul. Traktorowa 56, Łódź">
+            <span class="spot__media"><svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustracja pawilonu Sellwis przy ul. Traktorowej">
+              <rect class="a-sky" width="520" height="380"/>
+              <rect class="a-ground" y="300" width="520" height="80"/>
+              <rect class="a-wall" x="50" y="110" width="420" height="190" rx="6"/>
+              <rect class="a-band" x="50" y="110" width="420" height="34"/>
+              <rect class="a-stripe" x="50" y="140" width="420" height="5"/>
+              <text class="a-sign" x="260" y="133" text-anchor="middle">Sellwis</text>
+              <rect class="a-win" x="74" y="164" width="104" height="122" rx="3"/>
+              <path class="a-red" d="M74 230L178 190V286H74Z"/>
+              <rect class="a-win" x="190" y="164" width="104" height="122" rx="3"/>
+              <rect class="a-win" x="306" y="164" width="88" height="122" rx="3"/>
+              <path class="a-green" d="M306 220L394 186V286H306Z"/>
+              <rect class="a-door" x="404" y="164" width="52" height="136" rx="3"/>
+              <rect class="a-step" x="398" y="300" width="64" height="10" rx="2"/>
+            </svg></span>
+            <span class="spot__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Kliknij, żeby wyznaczyć trasę</span>
+          </a>
+          <figure class="gmap">
+            <iframe class="gmap__frame" src="https://maps.google.com/maps?q=Sellwis%2C+Traktorowa+56%2C+91-129+%C5%81%C3%B3d%C5%BA&amp;z=16&amp;hl=pl&amp;output=embed" title="Mapa: Sellwis, ul. Traktorowa 56, Łódź" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </figure>
+        </article>
+        <!-- PUNKT 2: adres, podpowiedź i mapa (q= w src) tymczasowe (placeholder) — podmienić na prawdziwe -->
+        <article class="spot">
+          <div class="spot__label">
+            <p class="spot__area">Aleksandrów Łódzki</p>
+            <h3 class="spot__addr">ul. Przykładowa 1</h3>
+            <p class="spot__hint"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Podpowiedź dojazdu do uzupełnienia.</span></p>
+          </div>
+          <a class="spot__tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aleksandr%C3%B3w+%C5%81%C3%B3dzki" target="_blank" rel="noopener" aria-label="Wyznacz trasę w Google Maps: ul. Przykładowa 1, Aleksandrów Łódzki">
+            <span class="spot__media"><svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustracja drugiego punktu Sellwis w Aleksandrowie Łódzkim">
+              <rect class="a-sky" width="520" height="380"/>
+              <rect class="a-ground" y="300" width="520" height="80"/>
+              <path class="a-wall" d="M92 134L260 96L428 134Z"/>
+              <rect class="b-wall" x="110" y="132" width="300" height="168"/>
+              <rect class="a-win" x="140" y="146" width="64" height="38" rx="3"/>
+              <rect class="a-win" x="228" y="146" width="64" height="38" rx="3"/>
+              <rect class="a-win" x="316" y="146" width="64" height="38" rx="3"/>
+              <rect class="a-band" x="110" y="196" width="300" height="28"/>
+              <rect class="a-stripe" x="110" y="221" width="300" height="5"/>
+              <text class="a-sign" x="260" y="216" text-anchor="middle">Sellwis</text>
+              <rect class="a-win" x="130" y="238" width="160" height="62" rx="3"/>
+              <path class="a-green" d="M130 282L290 254V300H130Z"/>
+              <rect class="a-door" x="312" y="238" width="66" height="62" rx="3"/>
+              <rect class="a-step" x="306" y="300" width="78" height="10" rx="2"/>
+            </svg></span>
+            <span class="spot__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Kliknij, żeby wyznaczyć trasę</span>
+          </a>
+          <figure class="gmap">
+            <iframe class="gmap__frame" src="https://maps.google.com/maps?q=Aleksandr%C3%B3w+%C5%81%C3%B3dzki&amp;z=16&amp;hl=pl&amp;output=embed" title="Mapa: Aleksandrów Łódzki (adres tymczasowy)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 KONTAKT — wyśrodkowany nagłówek, pod nim wyśrodkowany kafelek (telefon, e-mail, Facebook, godziny, przyciski) -->
+  <section class="contact" aria-labelledby="kontakt">
+    <div class="wrap contact__grid">
+      <h2 class="contact__h" id="kontakt">Kontakt</h2>
+      <div class="contact__card">
+        <ul class="contact__links">
+          <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+48609701055">609 701 055</a></li>
+          <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:sellwis.gsm2ksero@gmail.com">sellwis.gsm2ksero@gmail.com</a></li>
+          <li><svg aria-hidden="true"><use href="#i-fb"/></svg><a href="https://www.facebook.com/p/Sellwis-Teofil%C3%B3w-100077740282449/" target="_blank" rel="noopener">Sellwis na Facebooku</a></li>
+        </ul>
+        <div class="hours">
+          <h3><svg aria-hidden="true"><use href="#i-clock"/></svg>Godziny otwarcia</h3>
+          <dl>
+            <dt>Poniedziałek – piątek</dt><dd>10:00–17:00</dd>
+            <!-- GODZINY: sobota tylko do świąt (post FB 05.12.2026). Po świętach usunąć lub zmienić. -->
+            <dt>Sobota <small>(do świąt)</small></dt><dd>10:00–13:00</dd>
+            <dt>Niedziela</dt><dd>nieczynne</dd>
+          </dl>
+          <p class="hours__note">Zmiany godzin ogłaszamy na Facebooku.</p>
+        </div>
+        <div class="contact__cta">
+          <a class="btn btn--lime" href="tel:+48609701055"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń</a>
+          <a class="btn btn--line" href="mailto:sellwis.gsm2ksero@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Wyślij zapytanie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <a class="brand brand--light" href="#top"><span class="brand__mark" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span class="brand__name">Sellwis</span></a>
+      <p>Serwis telefonów, akcesoria GSM, ksero i druk na łódzkim Teofilowie.</p>
+    </div>
+    <div>
+      <h3>Oferta</h3>
+      <ul><li><a href="#g-serwis" data-open="g-serwis">Serwis GSM</a></li><li><a href="#g-akcesoria" data-open="g-akcesoria">Akcesoria</a></li><li><a href="#g-ksero" data-open="g-ksero">Ksero i druk</a></li></ul>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <ul><li>Traktorowa 56, 91-129 Łódź</li><li>ul. Przykładowa 1, 95-070 Aleksandrów Łódzki</li><li><a href="tel:+48609701055">609 701 055</a></li><li><a href="mailto:sellwis.gsm2ksero@gmail.com">sellwis.gsm2ksero@gmail.com</a></li><li><a href="https://www.facebook.com/p/Sellwis-Teofil%C3%B3w-100077740282449/" target="_blank" rel="noopener">Facebook</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>© <span data-year>2026</span> Sellwis</span>
+    <!-- POLITYKA PRYWATNOŚCI: dodać stronę przed publikacją -->
+  </div>
+</footer>
+
+<!-- Pasek na dole (mobile): 2 punkty, każdy z adresem i przyciskiem trasy + telefon. PUNKT 2: adres tymczasowy -->
+<div class="dock" aria-label="Szybki kontakt">
+  <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Traktorowa+56%2C+91-129+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener">
+    <span class="dock__addr">Traktorowa 56<small>Łódź, Teofilów</small></span>
+    <span class="dock__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Trasa</span>
+  </a>
+  <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aleksandr%C3%B3w+%C5%81%C3%B3dzki" target="_blank" rel="noopener">
+    <span class="dock__addr">Przykładowa 1<small>Aleksandrów Ł.</small></span>
+    <span class="dock__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Trasa</span>
+  </a>
+  <a class="dock__call" href="tel:+48609701055" aria-label="Zadzwoń: 609 701 055"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+</div>
+
+<script src="js/main.js?v=27" defer></script>
+</body>
+</html>
