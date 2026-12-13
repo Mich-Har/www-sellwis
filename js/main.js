@@ -170,17 +170,18 @@
 
   // Hero: grafitowe tło rośnie razem z tekstem, żeby ukośna krawędź zawsze biegła pod przyciskami.
   // edge(vx) = gdzie (ułamek wysokości) jest dolna krawędź kształtu desktop (viewBox 1440×760) w punkcie vx.
-  // Na mobile (≤860px) kształt i tak dopasowuje się do treści sam.
+  // Na mobile (≤860px) to samo dla kształtu mobilnego (viewBox 400×800) — telefon-ilustracja nie wydłuża już hero.
   const hero = document.querySelector('.hero');
   const copy = hero?.querySelector('.hero__copy');
   if (hero && copy) {
     const mobile = matchMedia('(max-width: 860px)');
+    const edgeDesk = (vx) => (vx < 132 ? 404 + 248 * vx / 132 : vx < 372 ? 652 + 72 * (vx - 132) / 240 : 724 - 394 * (vx - 372) / 1068) / 760;
+    const edgeMob = (vx) => (vx < 80 ? 700 + 68 * vx / 80 : vx < 150 ? 768 + 4 * (vx - 80) / 70 : 772 - 212 * (vx - 150) / 250) / 800;
     const fit = () => {
-      if (mobile.matches) { hero.style.removeProperty('--hero-fit'); return; }
-      const edge = (vx) => (vx < 132 ? 404 + 248 * vx / 132 : vx < 372 ? 652 + 72 * (vx - 132) / 240 : 724 - 394 * (vx - 372) / 1068) / 760;
+      const [edge, W] = mobile.matches ? [edgeMob, 400] : [edgeDesk, 1440];
       const h = hero.getBoundingClientRect(), c = copy.getBoundingClientRect();
       const bottom = c.bottom - h.top + 24; // 24px zapasu pod przyciskami
-      const frac = Math.min(edge((c.left - h.left) / h.width * 1440), edge((c.right - h.left) / h.width * 1440));
+      const frac = Math.min(edge((c.left - h.left) / h.width * W), edge((c.right - h.left) / h.width * W));
       hero.style.setProperty('--hero-fit', Math.ceil(bottom / frac) + 'px');
     };
     new ResizeObserver(fit).observe(copy);

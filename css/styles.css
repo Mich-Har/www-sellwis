@@ -384,14 +384,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 
   .hero__grid { grid-template-columns: 1fr; gap: 28px; }
   .hero__copy { padding-top: 0; }
-  .hero { min-height: 0; padding-bottom: 24px; }
+  .hero { min-height: var(--hero-fit, 0px); padding-bottom: 24px; }   /* --hero-fit z JS: ukos zaczyna się pod przyciskami */
   .hero__bg--desk { display: none; }
   .hero__bg--mob { display: block; height: 100%; }
   .hero__photo { background-image: url(../img/hero-photo-mobile.webp); background-position: center bottom;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V430L128 762Q92 784 70 748L0 612Z'/%3E%3C/svg%3E");
-            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V430L128 762Q92 784 70 748L0 612Z'/%3E%3C/svg%3E"); }
-  .hero__device { justify-content: flex-end; padding-right: 12%; }
-  .phone { width: min(180px, 44vw); }
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V560L150 772Q110 792 80 768L0 700Z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V560L150 772Q110 792 80 768L0 700Z'/%3E%3C/svg%3E"); }
+  /* Telefon na telefonie: mały (45% wielkości), w prawym górnym rogu obok nagłówka, z tą samą animacją.
+     Pomniejszony przez scale() — cała zawartość (godzina, powiadomienie, pęknięcia) maleje proporcjonalnie. */
+  .hero__grid { position: relative; }
+  .hero__device { position: absolute; top: 40px; right: -2vw; padding: 0; pointer-events: none; }
+  .hero__lead { padding-right: 25vw; }   /* miejsce na telefon obok opisu */
+  .hero__lead br { display: none; }      /* opis płynie swobodnie, bez wymuszonego łamania */
+  .phone { width: 44vw; transform: scale(.45) rotate(14deg); transform-origin: 100% 0; }   /* 45% wielkości, rośnie razem z szerokością ekranu (44vw) */
 
   .cats { padding-top: 24px; }
   .cats__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut) 20px; scrollbar-width: none; }
@@ -438,7 +443,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__place svg { width: 15px; height: 15px; }
   .hero__place li + li::before { margin: 0 9px; }
   .hero__lead { font-size: 15px; }
-  .hero__cta { margin-top: 22px; }
+  .hero__cta { margin-top: clamp(30px, 12vw, 52px); }   /* odstęp rośnie z ekranem, tak jak telefon — przyciski zawsze pod nim */
+}
+
+@media (max-width: 360px) {
+  .hero__device { display: none; }   /* najwęższe telefony (np. 320px): brak miejsca obok nagłówka — telefon nachodziłby na tekst */
 }
 
 @media (max-width: 380px) {
