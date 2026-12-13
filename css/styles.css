@@ -431,11 +431,23 @@ ul { margin: 0; padding: 0; list-style: none; }
   .svc p { font-size: 14.5px; }
   .foot__grid { grid-template-columns: 1fr; }
   .reviews::before { clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%); }
+
+  /* Hero na telefonie: mniejsze teksty (nagłówek 1.45rem ≈ 23px); przyciski bez zmian — min. 44px do dotyku */
+  .hero h1 { margin: 12px 0; font-size: 1.45rem; }
+  .hero__place { font-size: 13px; }
+  .hero__place svg { width: 15px; height: 15px; }
+  .hero__place li + li::before { margin: 0 9px; }
+  .hero__lead { font-size: 15px; }
+  .hero__cta { margin-top: 22px; }
 }
 
 @media (max-width: 380px) {
   .offer__grid { grid-template-columns: 1fr; }
   .hero__cta .btn { flex: 1 1 100%; }
+  .hero__place { font-size: 12px; }   /* oba punkty w jednej linii także na 320px */
+  .hero__place svg { width: 14px; height: 14px; }
+  .hero__place li { gap: 6px; }
+  .hero__place li + li::before { margin: 0 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
