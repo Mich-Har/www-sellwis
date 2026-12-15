@@ -189,6 +189,40 @@
     fit();
   }
 
+  // Dolny pasek kontaktu (mobile): po wejściu światło obiega pasek (CSS), potem pasek sam się chowa
+  // i pokazuje czerwony ślad palca w górę. Strzałka (klik albo przesunięcie palcem w górę) go wyciąga.
+  const dock = document.querySelector('.dock');
+  const dockBtn = dock?.querySelector('.dock__toggle');
+  if (dock && dockBtn) {
+    const setHidden = (hidden) => {
+      dock.classList.toggle('is-hidden', hidden);
+      dockBtn.setAttribute('aria-expanded', String(!hidden));
+      dockBtn.setAttribute('aria-label', hidden ? 'Pokaż pasek kontaktu' : 'Ukryj pasek kontaktu');
+      if (!hidden) dock.classList.remove('is-hinting');
+    };
+    dockBtn.addEventListener('click', () => setHidden(!dock.classList.contains('is-hidden')));
+
+    let y0 = null;
+    dockBtn.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+    dockBtn.addEventListener('touchend', (e) => {
+      if (y0 !== null && y0 - e.changedTouches[0].clientY > 25 && dock.classList.contains('is-hidden')) {
+        e.preventDefault(); // bez dodatkowego kliknięcia, które od razu by go schowało
+        setHidden(false);
+      }
+      y0 = null;
+    }, { passive: false });
+
+    // Automatyczne schowanie po efekcie światła (0,6 s + 1,6 s). Gdy ktoś wcześniej dotknie paska — zostaje.
+    let touched = false;
+    dock.addEventListener('pointerdown', () => { touched = true; });
+    setTimeout(() => {
+      if (touched || getComputedStyle(dock).display === 'none') return;
+      setHidden(true);
+      dock.classList.add('is-hinting');
+      setTimeout(() => dock.classList.remove('is-hinting'), 3600);
+    }, 2400);
+  }
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 })();

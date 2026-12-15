@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=75">
+  <link rel="stylesheet" href="css/styles.css?v=98">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -72,8 +72,8 @@
   </div>
   <div class="wrap nav__inner">
     <a class="brand" href="#top" aria-label="Sellwis — strona główna">
-      <span class="brand__mark" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
-      <span class="brand__name">Sellwis</span>
+      <!-- Logo: na grafice napis czytany jako „Sellwis” (S/C w jednym znaku) — w tekstach zawsze „Sellwis” -->
+      <img class="brand__logo" src="img/logo.webp" alt="" width="92" height="44">
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
       <svg aria-hidden="true"><use href="#i-menu"/></svg><span class="sr">Menu</span>
@@ -106,7 +106,7 @@
       <div class="hero__copy">
         <ul class="hero__place" aria-label="Nasze punkty">
           <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Łódź, Teofilów</li>
-          <li>Aleksandrów Łódzki</li>
+          <li>Łódź, Widzew Wschód</li>
         </ul>
         <!-- NAGŁÓWEK — wersja zapasowa do pokazania klientowi: „Zepsuty telefon to nic.” -->
         <h1 id="hero-h">Naprawimy, zanim zdążysz się zmartwić.</h1>
@@ -177,12 +177,12 @@
           <p>Najczęstsze sprawy, z którymi do nas przychodzicie. Nie widzisz swojej? Zadzwoń i zapytaj, chętnie doradzimy.</p>
           <a class="btn btn--lime offer__cta" href="tel:+48609701055"><svg aria-hidden="true"><use href="#i-phone"/></svg>Zadzwoń i zapytaj</a>
         </div>
-        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-screen"/></svg><h3>Pęknięty ekran?</h3><p>Wymieniamy wyświetlacze, także w iPhone’ach.</p></div>
-        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-battery"/></svg><h3>Słaba bateria?</h3><p>Wymiana baterii.</p></div>
-        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-plug"/></svg><h3>Nie ładuje?</h3><p>Czyszczenie i naprawa gniazda ładowania.</p></div>
-        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-drop"/></svg><h3>Zalany telefon</h3><p>Czyszczenie i naprawa.</p></div>
-        <div class="svc"><svg class="svc__ico" aria-hidden="true"><use href="#s-shield"/></svg><h3>Szkła i folie</h3><p>Dobierzemy ochronę i zamontujemy na miejscu.</p></div>
-        <div class="svc svc--copy"><svg class="svc__ico" aria-hidden="true"><use href="#s-print"/></svg><h3>Ksero i druk</h3><p>A4 i A3, czarno-biały i kolor.</p></div>
+        <div class="svc"><span class="svc__art"><img src="img/oferta-ekran.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><h3>Pęknięty ekran?</h3><p>Wymieniamy wyświetlacze, także w iPhone’ach.</p></div>
+        <div class="svc"><span class="svc__art"><img src="img/oferta-bateria.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><h3>Słaba bateria?</h3><p>Wymiana baterii.</p></div>
+        <div class="svc"><span class="svc__art"><img src="img/oferta-ladowanie.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><h3>Nie ładuje?</h3><p>Czyszczenie i naprawa gniazda ładowania.</p></div>
+        <div class="svc"><span class="svc__art"><img src="img/oferta-zalanie.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><h3>Zalany telefon</h3><p>Czyszczenie i naprawa.</p></div>
+        <div class="svc"><span class="svc__art"><img src="img/oferta-szklo.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><h3>Szkła i folie</h3><p>Dobierzemy ochronę i zamontujemy na miejscu.</p></div>
+        <div class="svc svc--copy"><span class="svc__art"><img src="img/oferta-druk.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></span><h3>Ksero i druk</h3><p>A4 i A3, czarno-biały i kolor.</p></div>
       </div>
 
       <div class="groups">
@@ -287,21 +287,7 @@
             <p class="spot__hint"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Pawilon obok Empiku i Action.</span></p>
           </div>
           <a class="spot__tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Traktorowa+56%2C+91-129+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener" aria-label="Wyznacz trasę w Google Maps: ul. Traktorowa 56, Łódź">
-            <span class="spot__media"><svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustracja pawilonu Sellwis przy ul. Traktorowej">
-              <rect class="a-sky" width="520" height="380"/>
-              <rect class="a-ground" y="300" width="520" height="80"/>
-              <rect class="a-wall" x="50" y="110" width="420" height="190" rx="6"/>
-              <rect class="a-band" x="50" y="110" width="420" height="34"/>
-              <rect class="a-stripe" x="50" y="140" width="420" height="5"/>
-              <text class="a-sign" x="260" y="133" text-anchor="middle">Sellwis</text>
-              <rect class="a-win" x="74" y="164" width="104" height="122" rx="3"/>
-              <path class="a-red" d="M74 230L178 190V286H74Z"/>
-              <rect class="a-win" x="190" y="164" width="104" height="122" rx="3"/>
-              <rect class="a-win" x="306" y="164" width="88" height="122" rx="3"/>
-              <path class="a-green" d="M306 220L394 186V286H306Z"/>
-              <rect class="a-door" x="404" y="164" width="52" height="136" rx="3"/>
-              <rect class="a-step" x="398" y="300" width="64" height="10" rx="2"/>
-            </svg></span>
+            <span class="spot__media"><img src="img/lokal-teofilow.webp" alt="Pawilon Sellwis przy ul. Traktorowej 56: witryna z napisami Serwis, akcesoria GSM i Punkt ksero" width="1040" height="695" loading="lazy" decoding="async"></span>
             <span class="spot__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Kliknij, żeby wyznaczyć trasę</span>
           </a>
           <figure class="gmap">
@@ -311,31 +297,16 @@
         <!-- PUNKT 2: adres, podpowiedź i mapa (q= w src) tymczasowe (placeholder) — podmienić na prawdziwe -->
         <article class="spot">
           <div class="spot__label">
-            <p class="spot__area">Aleksandrów Łódzki</p>
-            <h3 class="spot__addr">ul. Przykładowa 1</h3>
+            <p class="spot__area">Łódź, Widzew Wschód</p>
+            <h3 class="spot__addr">ul. Widzewska 24</h3>
             <p class="spot__hint"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Podpowiedź dojazdu do uzupełnienia.</span></p>
           </div>
-          <a class="spot__tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aleksandr%C3%B3w+%C5%81%C3%B3dzki" target="_blank" rel="noopener" aria-label="Wyznacz trasę w Google Maps: ul. Przykładowa 1, Aleksandrów Łódzki">
-            <span class="spot__media"><svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustracja drugiego punktu Sellwis w Aleksandrowie Łódzkim">
-              <rect class="a-sky" width="520" height="380"/>
-              <rect class="a-ground" y="300" width="520" height="80"/>
-              <path class="a-wall" d="M92 134L260 96L428 134Z"/>
-              <rect class="b-wall" x="110" y="132" width="300" height="168"/>
-              <rect class="a-win" x="140" y="146" width="64" height="38" rx="3"/>
-              <rect class="a-win" x="228" y="146" width="64" height="38" rx="3"/>
-              <rect class="a-win" x="316" y="146" width="64" height="38" rx="3"/>
-              <rect class="a-band" x="110" y="196" width="300" height="28"/>
-              <rect class="a-stripe" x="110" y="221" width="300" height="5"/>
-              <text class="a-sign" x="260" y="216" text-anchor="middle">Sellwis</text>
-              <rect class="a-win" x="130" y="238" width="160" height="62" rx="3"/>
-              <path class="a-green" d="M130 282L290 254V300H130Z"/>
-              <rect class="a-door" x="312" y="238" width="66" height="62" rx="3"/>
-              <rect class="a-step" x="306" y="300" width="78" height="10" rx="2"/>
-            </svg></span>
+          <a class="spot__tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Widzewska+24%2C+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener" aria-label="Wyznacz trasę w Google Maps: ul. Widzewska 24, Łódź">
+            <span class="spot__media"><!-- zdjęcie tymczasowe (placeholder) — podmienić na prawdziwe zdjęcie lokalu --><img class="spot__img--widzew" src="img/lokal-widzew.webp" alt="Punkt Sellwis na Widzewie Wschodzie (zdjęcie tymczasowe)" width="1040" height="694" loading="lazy" decoding="async"></span>
             <span class="spot__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Kliknij, żeby wyznaczyć trasę</span>
           </a>
           <figure class="gmap">
-            <iframe class="gmap__frame" src="https://maps.google.com/maps?q=Aleksandr%C3%B3w+%C5%81%C3%B3dzki&amp;z=16&amp;hl=pl&amp;output=embed" title="Mapa: Aleksandrów Łódzki (adres tymczasowy)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe class="gmap__frame" src="https://maps.google.com/maps?q=Widzewska+24%2C+%C5%81%C3%B3d%C5%BA&amp;z=16&amp;hl=pl&amp;output=embed" title="Mapa: ul. Widzewska 24, Łódź (adres tymczasowy)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </figure>
         </article>
       </div>
@@ -374,7 +345,7 @@
 <footer class="foot">
   <div class="wrap foot__grid">
     <div>
-      <a class="brand brand--light" href="#top"><span class="brand__mark" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span class="brand__name">Sellwis</span></a>
+      <a class="brand brand--light" href="#top" aria-label="Sellwis — do góry strony"><img class="brand__logo brand__logo--foot" src="img/logo.webp" alt="" width="109" height="52" loading="lazy"></a>
       <p>Serwis telefonów, akcesoria GSM, ksero i druk na łódzkim Teofilowie.</p>
     </div>
     <div>
@@ -383,7 +354,7 @@
     </div>
     <div>
       <h3>Kontakt</h3>
-      <ul><li>Traktorowa 56, 91-129 Łódź</li><li>ul. Przykładowa 1, 95-070 Aleksandrów Łódzki</li><li><a href="tel:+48609701055">609 701 055</a></li><li><a href="mailto:sellwis.gsm2ksero@gmail.com">sellwis.gsm2ksero@gmail.com</a></li><li><a href="https://www.facebook.com/p/Sellwis-Teofil%C3%B3w-100077740282449/" target="_blank" rel="noopener">Facebook</a></li></ul>
+      <ul><li>Traktorowa 56, 91-129 Łódź</li><li>ul. Widzewska 24, Łódź (Widzew Wschód)</li><li><a href="tel:+48609701055">609 701 055</a></li><li><a href="mailto:sellwis.gsm2ksero@gmail.com">sellwis.gsm2ksero@gmail.com</a></li><li><a href="https://www.facebook.com/p/Sellwis-Teofil%C3%B3w-100077740282449/" target="_blank" rel="noopener">Facebook</a></li></ul>
     </div>
   </div>
   <div class="wrap foot__bottom">
@@ -393,18 +364,22 @@
 </footer>
 
 <!-- Pasek na dole (mobile): 2 punkty, każdy z adresem i przyciskiem trasy + telefon. PUNKT 2: adres tymczasowy -->
-<div class="dock" aria-label="Szybki kontakt">
+<div class="dock" id="dock" aria-label="Szybki kontakt">
+  <button class="dock__toggle" type="button" aria-controls="dock" aria-expanded="true" aria-label="Ukryj pasek kontaktu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <span class="dock__swipe" aria-hidden="true"></span>
   <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Traktorowa+56%2C+91-129+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener">
     <span class="dock__addr">Traktorowa 56<small>Łódź, Teofilów</small></span>
     <span class="dock__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Trasa</span>
   </a>
-  <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aleksandr%C3%B3w+%C5%81%C3%B3dzki" target="_blank" rel="noopener">
-    <span class="dock__addr">Przykładowa 1<small>Aleksandrów Ł.</small></span>
+  <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Widzewska+24%2C+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener">
+    <span class="dock__addr">Widzewska 24<small>Łódź, Widzew</small></span>
     <span class="dock__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Trasa</span>
   </a>
   <a class="dock__call" href="tel:+48609701055" aria-label="Zadzwoń: 609 701 055"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
 </div>
 
-<script src="js/main.js?v=29" defer></script>
+<script src="js/main.js?v=32" defer></script>
 </body>
 </html>
