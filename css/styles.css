@@ -405,9 +405,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   /* Kategorie na mobile: wszystkie 3 na jednym ekranie, układ „kwadrat”:
      Akcesoria + Ksero i druk jako 2 małe kwadraty u góry (dodatki), Serwis GSM jako główny szeroki kafelek pod nimi (grafika po prawej). */
   .cats__row { grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 8px; }
-  .cat { min-height: 0; aspect-ratio: 1; }
-  .cat__body { gap: 2px; padding: 40px 14px 14px; }
-  .cat__art { top: 4px; width: 88%; height: calc(100% - 62px); }
+  /* Grafika w normalnym układzie nad panelem (nachodzi na niego o 26px) — nie zasłoni tytułu nawet przy
+     powiększonej czcionce w telefonie (np. Samsung, przeglądarka w Messengerze), bo panel rośnie w dół. */
+  .cat { min-height: 0; }
+  .cat__body { flex: 1 0 auto; gap: 2px; padding: 38px 14px 14px; }
+  .cat__art { position: relative; top: auto; left: auto; transform: none; width: 88%; height: 112px; margin: 0 auto -26px; }
+  .cat:hover .cat__art { transform: translateY(-4px) rotate(-2deg); }
   .cat__title { font-size: 1.2rem; }
   .cat__text { font-size: 12.5px; line-height: 1.3; }
   /* Zielony panel zaczyna się niżej (o połowę odstępu nad tytułem), tytuł zostaje w miejscu — telefon bardziej wystaje nad panel */
@@ -415,7 +418,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cat--gsm .cat__body { padding: 19px 46% 26px 18px; min-height: 122px; align-content: start; }
   .cat--gsm .cat__title { font-size: 1.6rem; }
   .cat--gsm .cat__text { font-size: 14px; }
-  .cat--gsm .cat__art { top: auto; bottom: 10px; left: auto; right: 4%; width: 42%; height: 170px; transform: none; pointer-events: none; }   /* wystaje nad kafelek — nie zabiera kliknięć Ksero */
+  .cat--gsm .cat__art { position: absolute; top: auto; bottom: 10px; left: auto; right: 4%; width: 42%; height: 170px; margin: 0; transform: none; pointer-events: none; }   /* wystaje nad kafelek — nie zabiera kliknięć Ksero */
   .cat--gsm:hover .cat__art { transform: translateY(-6px) rotate(-3deg); }
 
   .faq__grid { grid-template-columns: 1fr; }
@@ -519,7 +522,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 380px) {
   .cat__body { padding: 32px 11px 11px; }
-  .cat__art { height: calc(100% - 74px); }
+  .cat__art { height: 96px; margin-bottom: -22px; }
   .cat__title { font-size: 1.02rem; }
   .cat__text { font-size: 11.5px; }
   .cat--gsm { padding-top: 15px; }
