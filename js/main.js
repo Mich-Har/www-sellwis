@@ -19,6 +19,7 @@
   }
 
   // Karty kategorii i linki w stopce przewijają do właściwej grupy oferty
+  document.querySelectorAll('.group').forEach((g) => g.addEventListener('animationend', () => g.classList.remove('is-flash')));
   document.querySelectorAll('[data-open]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const group = document.getElementById(link.dataset.open);
@@ -26,6 +27,17 @@
       e.preventDefault();
       group.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
       group.focus({ preventScroll: true });
+      // Po dojechaniu na miejsce: chwilowe podświetlenie grupy (scrollend; zapas czasowy, gdy przewijania nie było)
+      let done = false;
+      const flash = () => {
+        if (done) return;
+        done = true;
+        group.classList.remove('is-flash');
+        void group.offsetWidth;   // restart animacji przy kolejnym kliknięciu
+        group.classList.add('is-flash');
+      };
+      window.addEventListener('scrollend', flash, { once: true });
+      setTimeout(flash, 1200);
     });
   });
 
@@ -224,28 +236,113 @@
     }, 2400);
   }
 
-  // Mapa punktów na żądanie: iframe dostaje src dopiero po pierwszym rozwinięciu; przełącznik zmienia punkt
-  const mapBtn = document.querySelector('.mapbox__toggle');
-  const mapPanel = document.getElementById('mapa-punktow');
-  if (mapBtn && mapPanel) {
-    const frame = mapPanel.querySelector('iframe');
-    const picks = [...mapPanel.querySelectorAll('[aria-pressed]')];
-    const showPoint = (btn) => {
-      picks.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      frame.title = btn.dataset.title;
-      frame.src = btn.dataset.src;
+  // Wybór punktu („Który punkt masz bliżej?”): zawsze jeden punkt wybrany (domyślnie pierwszy).
+  // Zmiana punktu płynnie podmienia panel (280 ms). Mapa: wspólny stan — otwarta zostaje otwarta po zmianie punktu;
+  // iframe dostaje src dopiero przy pierwszym pokazaniu. Wybór zostaje przy powrocie z menu (nic go nie resetuje).
+  const pick = document.querySelector('.pick');
+  const spots = document.getElementById('punkty');
+  if (pick && spots) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ease = 'cubic-bezier(.2,.8,.2,1)';
+    const btns = [...pick.querySelectorAll('.pick__btn')];
+    const cards = [...spots.querySelectorAll('.spot')];
+    const anim = (el, frames, ms) => (calm.matches ? null : el.animate(frames, { duration: ms, easing: ease }));
+    let mapOpen = false;
+
+    const setMap = (card, open) => {
+      const t = card.querySelector('.spot__maptgl');
+      const box = card.querySelector('.spot__map');
+      const frame = box.querySelector('iframe');
+      if (open && !frame.getAttribute('src')) frame.src = frame.dataset.src;
+      box.hidden = !open;
+      t.setAttribute('aria-expanded', String(open));
+      t.querySelector('span').textContent = open ? 'Ukryj mapę' : 'Pokaż mapę';
     };
-    mapBtn.hidden = false;
-    mapBtn.addEventListener('click', () => {
-      const open = mapPanel.hidden;
-      mapPanel.hidden = !open;
-      mapBtn.setAttribute('aria-expanded', String(open));
-      mapBtn.querySelector('.mapbox__txt').textContent = open ? 'Ukryj mapę' : 'Pokaż mapę';
-      if (open && !frame.getAttribute('src')) showPoint(picks.find((b) => b.getAttribute('aria-pressed') === 'true') || picks[0]);
-    });
-    picks.forEach((b) => b.addEventListener('click', () => {
-      if (b.getAttribute('aria-pressed') !== 'true') showPoint(b);
+
+    const select = (id, animate = true) => {
+      const next = document.getElementById(id);
+      if (!next) return;
+      const from = spots.offsetHeight;
+      cards.forEach((c) => { c.hidden = c !== next; });
+      setMap(next, mapOpen);
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === id)));
+      if (!animate) return;
+      anim(spots, [{ height: from + 'px' }, { height: spots.offsetHeight + 'px' }], 280);
+      anim(next, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 280);
+    };
+
+    pick.hidden = false;
+    spots.classList.add('is-js');
+    select(btns[0].dataset.spot, false);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') !== 'true') select(b.dataset.spot);
     }));
+
+    cards.forEach((card) => {
+      const t = card.querySelector('.spot__maptgl');
+      t.hidden = false;
+      t.addEventListener('click', () => {
+        const from = spots.offsetHeight;
+        mapOpen = !mapOpen;
+        setMap(card, mapOpen);
+        anim(spots, [{ height: from + 'px' }, { height: spots.offsetHeight + 'px' }], 300);
+      });
+    });
+  }
+
+  // Ekrany obu telefonów (hero i „Kontakt”): godzina i data (Europe/Warsaw) oraz status otwarcia.
+  // Elementy: [data-clock], [data-clock-date], [data-status-head], [data-status-sub].
+  // Źródło godzin: openingHoursSpecification w JSON-LD w <head> (te same dane widzi Google).
+  // Gdy danych brak albo są nieczytelne — neutralny komunikat „Zapraszamy do kontaktu”.
+  if (document.querySelector('[data-clock]')) {
+    const set = (sel, v) => document.querySelectorAll(sel).forEach((e) => { e.textContent = v; });
+    const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const ON_DAY = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę'];
+    const toMin = (hm) => { const m = /^(\d{1,2}):(\d{2})/.exec(hm || ''); return m ? +m[1] * 60 + +m[2] : null; };
+
+    let week = null;   // week[0..6] = { open, close } w minutach albo null
+    try {
+      const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent));
+      const spec = ld.flatMap((o) => o.openingHoursSpecification || []);
+      if (spec.length) {
+        week = Array(7).fill(null);
+        spec.forEach((r) => [].concat(r.dayOfWeek).forEach((d) => {
+          const i = DAYS.indexOf(String(d).replace('https://schema.org/', '').replace('http://schema.org/', ''));
+          const open = toMin(r.opens), close = toMin(r.closes);
+          if (i < 0 || open === null || close === null) throw new Error('godziny');
+          week[i] = { open, close };
+        }));
+      }
+    } catch (err) { week = null; }
+
+    const parts = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Warsaw', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(d).map((p) => [p.type, p.value]));
+    const hm = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
+
+    const status = (day, now) => {
+      if (!week) return ['Zapraszamy do kontaktu', ''];
+      const today = week[day];
+      if (today && now >= today.open && now < today.close) return ['Zapraszamy!', `Dziś otwarte do\u00a0${hm(today.close)}`];
+      if (today && now < today.open) return ['Do zobaczenia!', `Otwieramy dziś o\u00a0${hm(today.open)}`];
+      for (let k = 1; k <= 7; k++) {
+        const next = week[(day + k) % 7];
+        if (next) return ['Do zobaczenia!', `Otwieramy ${k === 1 ? 'jutro' : ON_DAY[(day + k) % 7]} o\u00a0${hm(next.open)}`];
+      }
+      return ['Zapraszamy do kontaktu', ''];
+    };
+
+    const tick = () => {
+      const d = new Date();
+      const p = parts(d);
+      set('[data-clock]', `${p.hour}:${p.minute}`);
+      set('[data-clock-date]', new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', weekday: 'long', day: 'numeric', month: 'long' }).format(d));
+      const [head, sub] = status(DAYS.indexOf(p.weekday), +p.hour * 60 + +p.minute);
+      set('[data-status-head]', head);
+      set('[data-status-sub]', sub);
+      setTimeout(tick, 60000 - (Date.now() % 60000) + 50);   // odśwież na początku następnej minuty
+    };
+    tick();
   }
 
   const year = document.querySelector('[data-year]');

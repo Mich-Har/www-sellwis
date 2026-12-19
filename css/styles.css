@@ -60,6 +60,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn--sm { min-height: 40px; padding: 0 18px; }
 .btn--lime { background: var(--lime); color: var(--ink); }
 .btn--lime:hover { background: #D6F25E; }
+.btn--dark { background: var(--graphite); color: var(--white); }
+.btn--dark:hover { background: #3A4148; }
+.btn__arrow { color: var(--lime); }
 .btn--ghost { border-color: rgba(255,255,255,.35); color: var(--white); }
 .btn--ghost:hover { border-color: var(--white); }
 .btn--line { border-color: var(--ink); color: var(--ink); }
@@ -125,14 +128,23 @@ ul { margin: 0; padding: 0; list-style: none; }
   box-shadow: inset 0 0 0 2px #4A5058, 0 50px 70px -30px rgba(10, 12, 14, .6), 30px 60px 90px -40px rgba(10,12,14,.35);
   transform: rotate(20deg);
 }
+/* Telefon w hero: mniej płaski — metaliczna krawędź, refleks na ekranie, mocniejsza zielona poświata (bez perspektywy 3D — płasko przechylony jak wcześniej) */
+.hero .phone {
+  background: linear-gradient(145deg, #6B727B 0%, #2A2E33 18%, #121417 45%, #1B1E22 75%, #5C636C 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28), inset 0 0 0 4px #0E1013, 0 50px 70px -30px rgba(10,12,14,.6), 30px 60px 90px -40px rgba(10,12,14,.35);
+}
+.hero .phone__screen { background: radial-gradient(130% 75% at 80% 100%, #3E8F48 0%, rgba(47,107,55,.55) 35%, transparent 65%), linear-gradient(165deg, #48505A 0%, #262A2F 55%, #1E2226 100%); }
+.hero .phone__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 28%, transparent 42%); }   /* delikatny refleks światła */
 .phone__notch { position: absolute; top: 20px; left: 50%; width: 30%; height: 22px; transform: translateX(-50%); border-radius: 20px; background: #121417; }
 .phone__screen {
   position: relative; height: 100%; border-radius: 37px; overflow: hidden;
   background: radial-gradient(120% 70% at 80% 100%, #2F6B37 0%, transparent 60%), linear-gradient(165deg, #48505A 0%, #262A2F 55%, #1E2226 100%);
 }
 .lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 26%; color: var(--white); }
-.lock__time { font: 700 clamp(48px, 5vw, 68px)/1 var(--font-head); letter-spacing: -.03em; }
+.lock__time { font: 600 clamp(40px, 4.1vw, 56px)/1 var(--font-head); letter-spacing: -.02em; }   /* ok. 18% mniejszy i cieńszy niż wcześniej — nie konkuruje z hasłem */
 .lock__date { margin-top: 8px; font-size: 13px; color: #C9CED3; }
+.lock__date::first-letter { text-transform: uppercase; }
 .lock__note {
   position: absolute; left: 8%; right: 8%; bottom: 12%;
   display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 18px;
@@ -200,10 +212,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 .svc__art img { display: block; width: 100%; height: 100%; object-fit: contain; }   /* ikona z własnym kółkiem w tle (grafiki v2) */
 .svc p { margin-top: 6px; color: var(--muted); font-size: 15.5px; max-width: 30ch; }
 
-.groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; margin-top: clamp(56px, 7vw, 88px); } /* stretch = kafelki równej wysokości */
+.groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; margin-top: clamp(32px, 4.5vw, 56px); } /* stretch = kafelki równej wysokości */
 .group { background: var(--white); border-radius: 18px; border-top: 5px solid var(--green); box-shadow: var(--shadow); scroll-margin-top: 100px; }
 .group--acc { border-top-color: var(--graphite); }
 .group--copy { border-top-color: var(--red); }
+/* Chwilowe podświetlenie grupy po przewinięciu z kafelka (kolor jak kafelek: zielony / grafit / czerwony) */
+.group { --g: 61, 170, 74; }
+.group--acc { --g: 43, 48, 54; }
+.group--copy { --g: 211, 38, 46; }
+.group.is-flash { animation: group-flash 1.8s ease-out; }
+@keyframes group-flash {
+  0%   { box-shadow: var(--shadow), 0 0 0 0 rgba(var(--g), .0); background: var(--white); }
+  15%  { box-shadow: var(--shadow), 0 0 0 4px rgba(var(--g), .45); background: rgba(var(--g), .07); }
+  100% { box-shadow: var(--shadow), 0 0 0 14px rgba(var(--g), 0); background: var(--white); }
+}
 .group:focus { outline: none; }
 .group__title { padding: 20px 22px 14px; font: 700 1.1rem/1.2 var(--font-head); }
 .group sup, .groups__note sup { color: var(--red); font-weight: 700; }
@@ -211,7 +233,7 @@ ul { margin: 0; padding: 0; list-style: none; }
    flex: gwiazdka osobno, więc druga linia zaczyna się pod tekstem, a nie pod gwiazdką */
 .groups__note { grid-column: 3; align-self: start; display: flex; gap: 4px; margin: 2px 0 0 22px; font-size: 14px; color: var(--muted); }
 .group ul { padding: 0 22px 22px; display: grid; gap: 10px; }
-.group li { position: relative; padding-left: 18px; color: #3A3F45; font-size: 15.5px; line-height: 1.5; }
+.group li { position: relative; padding-left: 18px; color: #3A3F45; font-size: 16.5px; line-height: 1.5; }
 .group li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .group--acc li::before { background: var(--graphite); }
 .group--copy li::before { background: var(--red); }
@@ -221,34 +243,45 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* 07 Odwiedź nas — dwa równe kafelki punktów: adres, zdjęcie (= przycisk trasy), mapa */
 .about { position: relative; padding: var(--sec) 0; isolation: isolate; scroll-margin-top: 20px; }   /* scroll-margin: link „Jak do nas trafić” */
 /* Skośne tło jak w „Opiniach”, ale lustrzane (opada w prawo) — oddziela sekcję */
-.about::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #E6E9EC; clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%); }   /* kolor jak w „Opiniach”; 4% = łagodny skos */
-.about__h { text-align: center; }
-.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); margin-top: clamp(24px, 3.5vw, 40px); }
-/* Karta punktu: zdjęcie wejścia, dzielnica, adres, wskazówka, przycisk trasy (bez cienia i ramek) */
-.spot { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--white); }
-.spot__img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: 68% 55%; }   /* Teofilów: kadr na witrynę i wejście */
+.about::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%); }   /* białe tło sekcji; 4% = łagodny skos */
+/* Dwie kolumny ~35/65 w tym samym kontenerze co oferta i FAQ: po lewej nagłówek, po prawej wybór punktu i panel */
+.about__grid { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 44px; align-items: start; }
+.about__intro p { margin-top: 14px; color: var(--muted); max-width: 32ch; }
+/* Wybór punktu: zawsze jeden wybrany — limonka + znacznik ✓ (rozpoznawalny też bez koloru); drugi jasnoszary */
+.pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pick[hidden] { display: none; }
+.pick__btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 11px 16px 11px 18px; border: 1px solid var(--line); border-radius: 16px;
+  background: #F3F4F6; color: var(--ink); text-align: left; cursor: pointer; font: 400 14px/1.3 var(--font-body);
+  transition: background-color .25s, border-color .25s; }
+.pick__btn:hover { background: #EEF6C5; border-color: #DDE9A6; }
+.pick__btn[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); cursor: default; }
+.pick__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }   /* ciemny obrys tylko dla klawiatury */
+.pick__txt { display: grid; gap: 1px; min-width: 0; }
+.pick__area { font: 700 17px/1.25 var(--font-head); }   /* dzielnica — główna informacja */
+.pick__addr { font-size: 14px; }
+.pick__check { flex: none; width: 22px; height: 22px; color: var(--ink); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .25s; }
+.pick__btn[aria-pressed="true"] .pick__check { opacity: 1; transform: none; }
+/* Karta punktu (biała z cienką ramką na białym tle sekcji) */
+.spots { display: grid; gap: 20px; margin-top: 12px; }
+.spots[hidden], .spot[hidden], .spot__map[hidden], .spot__maptgl[hidden] { display: none; }
+.spots.is-js { display: block; overflow: hidden; }
+.spot { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.spots.is-js .spot__head { display: none; }   /* z JS adres jest w przycisku wyboru */
+.spot__head { grid-column: 1 / -1; padding: 18px 22px 0; font: 600 1.35rem/1.2 var(--font-head); }
+.spot__head .spot__area { display: block; font: 400 13px/1.3 var(--font-body); color: var(--green-ink); }
+.spot__img { display: block; width: 100%; height: 100%; min-height: 190px; contain: size; aspect-ratio: auto; object-fit: cover; object-position: 68% 55%; }   /* Teofilów: kadr na witrynę i wejście */
 .spot__img--widzew { object-position: 50% 45%; }   /* kadr na szyld i witrynę */
-.spot__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 24px 24px; }
-.spot__area { font-size: 14px; font-weight: 600; color: var(--green-ink); }
-.spot__addr { margin-top: 2px; font: 700 clamp(1.5rem, 1.2rem + .6vw, 1.75rem)/1.15 var(--font-head); letter-spacing: -.01em; }   /* 24–28px */
-.spot__hint { margin-top: 6px; color: var(--muted); }
-.spot__body > :nth-last-child(2) { margin-bottom: 18px; }   /* odstęp nad przyciskiem (adres albo wskazówka) */
-.spot__btn { margin-top: auto; }   /* przycisk na dole karty — w obu kartach na tej samej wysokości */
-/* Mapa na żądanie pod kartami: dyskretny przycisk, po rozwinięciu przełącznik punktów i jedna mapa */
-.mapbox { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
-.mapbox__toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer;
-  font: 600 15px/1 var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--muted); }
-.mapbox__toggle:hover { color: var(--green-ink); }
-.mapbox__toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 8px; }
-.mapbox__toggle[hidden], .mapbox__panel[hidden] { display: none; }
-.mapbox__toggle svg { width: 18px; height: 18px; transition: transform .25s; }
-.mapbox__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.mapbox__panel { width: 100%; margin-top: 12px; padding: 12px; border-radius: 18px; background: var(--white); }
-.mapbox__pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.mapbox__pick button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--white); cursor: pointer; font: 600 14.5px/1 var(--font-body); color: var(--ink); }
-.mapbox__pick button[aria-pressed="true"] { border-color: var(--graphite); background: var(--graphite); color: var(--white); }
-.mapbox__pick button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.mapbox__frame { display: block; width: 100%; aspect-ratio: 16 / 7; border: 0; border-radius: 10px; background: var(--bg); }
+.spot__body { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 24px; }
+.spot__hint { color: var(--muted); }
+.spot__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.spot__maptgl { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  font: 400 15px/1 var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--muted); }
+.spot__maptgl:hover { color: var(--green-ink); }
+.spot__maptgl:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+.spot__maptgl svg { width: 18px; height: 18px; transition: transform .3s; }
+.spot__maptgl[aria-expanded="true"] svg { transform: rotate(180deg); }
+.spot__map { grid-column: 1 / -1; overflow: hidden; }
+.spot__map iframe { display: block; width: 100%; aspect-ratio: 16 / 7; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
 
 /* 05 Opinie */
 .reviews { position: relative; padding: var(--sec) 0; isolation: isolate; }
@@ -310,25 +343,59 @@ ul { margin: 0; padding: 0; list-style: none; }
 .faq__list a { color: var(--green-ink); }
 
 /* 08 Kontakt */
-.contact { padding: clamp(28px, 5vw, 56px) 0 var(--sec); }   /* odstęp od skośnego tła sekcji wyżej */
-.contact__grid { display: grid; justify-items: center; gap: clamp(24px, 3vw, 36px); }   /* nagłówek i kafelek na środku */
-.contact__h { text-align: center; scroll-margin-top: 100px; }   /* cel linku „Kontakt” z menu; 100px = miejsce na przyklejone menu */
-.contact__card { width: 100%; max-width: 520px; padding: clamp(22px, 3vw, 32px); border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
-.contact__links { display: grid; gap: 16px; }
-.contact__links li { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; }   /* telefon, e-mail i FB tej samej wielkości */
-.contact__links svg { flex: none; width: 22px; height: 22px; color: var(--green-ink); }
-.contact__links a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-.contact__links a:hover { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
-.contact__card .hours { margin-top: 24px; background: var(--bg); }   /* kafelek z godzinami wewnątrz */
-.contact__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.contact__cta .btn { flex: 1 1 180px; justify-content: center; }
-.hours { width: 100%; margin-top: 28px; padding: 22px 24px; border-radius: 18px; background: var(--white); text-align: left; }
-.hours h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+/* Kontakt jako „drugie hero”: jasne tło ze skośną górną krawędzią, 55/45, telefon z hero przechylony górą w prawo */
+.contact { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(64px, 8vw, 112px) 0 clamp(48px, 7vw, 96px); }
+.contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); clip-path: polygon(0 clamp(16px, 3vw, 40px), 100% 0, 100% 100%, 0 100%); }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); grid-template-areas: "main device" "hours device"; gap: 28px 40px; align-items: center; }
+.contact__main { grid-area: main; }
+.contact__device { grid-area: device; }
+.hours { grid-area: hours; align-self: start; }
+.contact__main { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.contact__h { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); scroll-margin-top: 100px; }   /* cel linku „Kontakt” z menu */
+.contact__links { display: grid; gap: 4px; }
+.contact__links a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.contact__links a:hover { color: var(--green-ink); text-decoration: underline; text-underline-offset: 4px; }
+.contact__links svg { flex: none; width: 24px; height: 24px; color: var(--green-ink); }
+.contact__tel { font: 700 clamp(1.5rem, 1.15rem + 1.3vw, 2.1rem)/1.1 var(--font-head); letter-spacing: -.01em; }
+.contact__mail { font-size: 18px; font-weight: 500; }
+.contact__mail span { min-width: 0; }
+.contact__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hours { width: 100%; max-width: 440px; }
+.hours__short { display: none; }
+.hours h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
 .hours h3 svg { width: 20px; height: 20px; color: var(--green-ink); }
-.hours dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 14px 0 0; font-size: 15.5px; }
-.hours dt { color: var(--muted); } .hours dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.hours small { font-size: 13px; }
-.hours__note { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.hours dl { display: grid; grid-template-columns: 1fr auto; margin: 10px 0 0; font-size: 16px; }
+.hours dt, .hours dd { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.hours dt { color: #3E444A; } .hours dd { margin: 0; padding-left: 16px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.hours__note { margin-top: 10px; font-size: 15px; color: #4A5056; }
+.hours__note a { color: var(--ink); text-underline-offset: 3px; }
+.hours__note a:hover { color: var(--green-ink); }
+
+/* Telefon w kontakcie: ten sam model co w hero (.phone), mniejszy, przechylony górą do prawej krawędzi, dołem do środka.
+   Ekran skaluje się z szerokością telefonu (jednostki cqw). */
+.contact__device { display: flex; justify-content: center; }
+.phone.phone--contact { width: clamp(224px, 19vw, 274px); transform: rotate(12deg); container-type: inline-size;
+  box-shadow: inset 0 0 0 2px #4A5058, 0 40px 60px -30px rgba(10,12,14,.45), 24px 50px 80px -40px rgba(10,12,14,.3); }
+.ring { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 22cqw 8cqw 12cqw; color: var(--white); text-align: center; }
+.ring__time { font: 700 22cqw/1 var(--font-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ring__date { margin-top: 3cqw; font-size: 5.6cqw; color: #C9CED3; }
+.ring__date::first-letter { text-transform: uppercase; }
+.ring__logo { width: 42cqw; height: auto; margin-top: 12cqw; opacity: .95; }
+.ring__status { display: grid; gap: 1.5cqw; text-wrap: balance; margin-top: 7cqw; font-size: 5.4cqw; line-height: 1.3; color: #DDE1E5; }
+.ring__status b { font: 700 7.4cqw/1.15 var(--font-head); color: var(--white); }
+.ring__status span:empty { display: none; }
+.ring__call { display: grid; justify-items: center; gap: 3cqw; margin-top: auto; color: var(--white); font-size: 5.4cqw; font-weight: 600; text-decoration: none; cursor: pointer; }
+.ring__btn { position: relative; display: grid; place-items: center; width: 24cqw; height: 24cqw; border-radius: 50%; background: var(--lime); color: var(--ink); }
+.ring__btn svg { width: 45%; height: 45%; }
+.ring__call:focus-visible { outline: none; }
+.ring__call:focus-visible .ring__btn { outline: 3px solid var(--white); outline-offset: 4px; }
+.ring__btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ring__btn { animation: ring-pulse 2.8s ease-in-out infinite; }
+  .ring__btn::after { animation: ring-glow 2.8s ease-out infinite; }
+}
+@keyframes ring-pulse { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.04); } 60% { transform: scale(1); } }
+@keyframes ring-glow { 0% { box-shadow: 0 0 0 0 rgba(198,232,58,.55); } 70%, 100% { box-shadow: 0 0 0 9cqw rgba(198,232,58,0); } }
 
 /* 09 Stopka */
 .foot { background: var(--graphite); color: var(--on-dark); padding: clamp(48px, 7vw, 80px) 0 28px; font-size: 15px; }
@@ -356,11 +423,25 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; gap: 20px; }
+  /* Telefon (ekran): nagłówek, numer, e-mail i przyciski na całą szerokość; niżej godziny obok małego telefonu */
+  .contact__grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main main" "hours device"; gap: 32px 14px; align-items: center; }
+  .contact__cta { align-self: stretch; }
+  .contact__cta .btn { flex: 1 1 auto; }
+  .hours__long { display: none; } .hours__short { display: inline; }
+  .hours dl { font-size: 14.5px; }
+  .phone.phone--contact { width: clamp(132px, 30vw, 184px); padding: 6px; border-radius: 28px; transform: rotate(8deg); margin-right: 32px; }
+  .phone--contact .phone__screen { border-radius: 23px; }
+  .phone--contact .phone__notch { top: 11px; height: 12px; }
+  .phone--contact .ring { padding: 20cqw 6cqw 10cqw; }
+  .phone--contact .ring__date, .phone--contact .ring__status, .phone--contact .ring__call { font-size: 7cqw; }
+  .phone--contact .ring__status b { font-size: 8.6cqw; }
+  .phone--contact .ring__logo { width: 40cqw; margin-top: 8cqw; }
   /* Na telefonie kafelki punktów jeden pod drugim */
-  .places { grid-template-columns: 1fr; gap: 20px; }
-  .spot__img { height: 180px; }
-  .spot__body { padding: 16px 20px 20px; }
-  .mapbox__frame { aspect-ratio: 4 / 3; }
+  .spot { grid-template-columns: 1fr; }
+  .spot__img { height: 160px; min-height: 0; contain: none; aspect-ratio: auto; }
+  .spot__body { padding: 14px 18px 16px; }
+  .spot__map iframe { aspect-ratio: 4 / 3; }
   .topbar { font-size: 12px; }
   .topbar__lbl, .topbar small, .topbar i { display: none; }   /* na telefonie krócej: bez „Godziny otwarcia:”, „(do świąt)” i „:00” — jedna linia */
   .topbar__inner { flex-wrap: nowrap; white-space: nowrap; }
@@ -484,7 +565,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 }
 
+@media (max-width: 480px) {
+  /* wąskie telefony (np. S24): godziny na całą szerokość, mały telefon pod nimi, na środku */
+  .contact__grid { grid-template-columns: 1fr; grid-template-areas: "main" "hours" "device"; gap: 28px; }
+  .contact__device { justify-content: center; }
+  .phone.phone--contact { width: 150px; margin: 4px 0 8px; }
+}
+
 @media (max-width: 560px) {
+  .pick { grid-template-columns: 1fr; gap: 8px; }   /* obok siebie tekst łamał się na 3–4 linie */
+  .pick__btn { min-height: 60px; padding: 10px 16px; }
   body { font-size: 16px; }
   .offer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .offer__head { margin-bottom: 16px; }
