@@ -1,5 +1,9 @@
-// Sellwis — minimalny JS: menu mobilne, otwieranie grup oferty, karuzela opinii.
+// Sellwis — JS strony: menu mobilne, przewijanie do grup oferty, pasek godzin, FAQ, opinie i karuzela,
+// dopasowanie hero, dolny pasek kontaktu (mobile).
 (() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'); // system prosi o ograniczenie ruchu
+  const hero = document.querySelector('.hero');
+
   // Menu mobilne
   const toggle = document.querySelector('.nav__toggle');
   const menu = document.getElementById('menu');
@@ -20,21 +24,19 @@
       const group = document.getElementById(link.dataset.open);
       if (!group) return;
       e.preventDefault();
-      group.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      group.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
       group.focus({ preventScroll: true });
     });
   });
 
   // Pasek godzin nad menu: widoczny, dopóki widać hero; potem chowa się w górę (.is-compact w CSS).
   const navEl = document.querySelector('.nav');
-  const heroEl = document.querySelector('.hero');
-  if (navEl && heroEl && 'IntersectionObserver' in window) {
+  if (navEl && hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => navEl.classList.toggle('is-compact', !e.isIntersecting),
-      { rootMargin: `-${navEl.offsetHeight}px 0px 0px 0px` }).observe(heroEl);
+      { rootMargin: `-${navEl.offsetHeight}px 0px 0px 0px` }).observe(hero);
   }
 
   // Pytania (FAQ): płynne rozwijanie i zwijanie zamiast skoku. Bez animacji, gdy system prosi o ograniczenie ruchu.
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.faq__list details').forEach((item) => {
     const summary = item.querySelector('summary');
     let anim = null;
@@ -104,16 +106,16 @@
 
     // „38 z 187 opinii z Google” — jasno, że to wybór, nie wszystkie opinie
     const note = document.querySelector('.reviews__note');
+    const score = document.querySelector('.reviews .score');
     if (note && data.reviews_count) {
       note.querySelector('.reviews__shown').textContent = list.length;
       note.querySelector('.reviews__total').textContent = `${data.reviews_count} ${plural(data.reviews_count)}`;
       const all = note.querySelector('.reviews__all');
-      const href = typeof data.url === 'string' && data.url.startsWith('https://www.google.') ? data.url : document.querySelector('.reviews .score')?.href;
+      const href = typeof data.url === 'string' && data.url.startsWith('https://www.google.') ? data.url : score?.href;
       if (href) all.href = href; else all.remove();
       note.hidden = false;
     }
 
-    const score = document.querySelector('.reviews .score');
     if (score && typeof data.rating === 'number' && data.reviews_count) {
       score.querySelector('.score__num').textContent = data.rating.toFixed(1).replace('.', ',');
       score.querySelector('.score__count').textContent = `${data.reviews_count} ${plural(data.reviews_count)} w Google`;
@@ -171,7 +173,6 @@
   // Hero: grafitowe tło rośnie razem z tekstem, żeby ukośna krawędź zawsze biegła pod przyciskami.
   // edge(vx) = gdzie (ułamek wysokości) jest dolna krawędź kształtu desktop (viewBox 1440×760) w punkcie vx.
   // Na mobile (≤860px) to samo dla kształtu mobilnego (viewBox 400×800) — telefon-ilustracja nie wydłuża już hero.
-  const hero = document.querySelector('.hero');
   const copy = hero?.querySelector('.hero__copy');
   if (hero && copy) {
     const mobile = matchMedia('(max-width: 860px)');
@@ -221,6 +222,30 @@
       dock.classList.add('is-hinting');
       setTimeout(() => dock.classList.remove('is-hinting'), 3600);
     }, 2400);
+  }
+
+  // Mapa punktów na żądanie: iframe dostaje src dopiero po pierwszym rozwinięciu; przełącznik zmienia punkt
+  const mapBtn = document.querySelector('.mapbox__toggle');
+  const mapPanel = document.getElementById('mapa-punktow');
+  if (mapBtn && mapPanel) {
+    const frame = mapPanel.querySelector('iframe');
+    const picks = [...mapPanel.querySelectorAll('[aria-pressed]')];
+    const showPoint = (btn) => {
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      frame.title = btn.dataset.title;
+      frame.src = btn.dataset.src;
+    };
+    mapBtn.hidden = false;
+    mapBtn.addEventListener('click', () => {
+      const open = mapPanel.hidden;
+      mapPanel.hidden = !open;
+      mapBtn.setAttribute('aria-expanded', String(open));
+      mapBtn.querySelector('.mapbox__txt').textContent = open ? 'Ukryj mapę' : 'Pokaż mapę';
+      if (open && !frame.getAttribute('src')) showPoint(picks.find((b) => b.getAttribute('aria-pressed') === 'true') || picks[0]);
+    });
+    picks.forEach((b) => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') !== 'true') showPoint(b);
+    }));
   }
 
   const year = document.querySelector('[data-year]');

@@ -1,4 +1,4 @@
-/* Sellwis — punkt wyjściowy strony. Tokeny wg briefu (sellwis-koncepcja-webdesign.md). */
+/* Sellwis — style strony. Tokeny wg briefu (sellwis-koncepcja-webdesign.md). */
 :root {
   --graphite: #2B3036;
   --graphite-2: #363C43;
@@ -62,17 +62,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn--lime:hover { background: #D6F25E; }
 .btn--ghost { border-color: rgba(255,255,255,.35); color: var(--white); }
 .btn--ghost:hover { border-color: var(--white); }
-.btn--dark { background: var(--graphite); color: var(--white); }
-.btn--dark:hover { background: #3A4148; }
 .btn--line { border-color: var(--ink); color: var(--ink); }
 .btn--line:hover { background: var(--ink); color: var(--white); }
 
 /* 01 Nawigacja */
-.nav { --topbar-h: 32px; position: sticky; top: 0; z-index: 50; background: var(--graphite); color: var(--white); }
 /* Gdy hero zniknie pod menu, JS dodaje .is-compact: pasek godzin płynnie chowa się w górę, zostaje samo menu */
-.nav { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.nav { --topbar-h: 32px; position: sticky; top: 0; z-index: 50; background: var(--graphite); color: var(--white); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .nav.is-compact { transform: translateY(calc(-1 * var(--topbar-h) - 1px)); }   /* -1px = linia pod paskiem */
-@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
 /* Niski pasek z godzinami nad menu */
 .topbar { background: #23272C; color: var(--on-dark); font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.06); }   /* ciemniejszy grafit niż menu, stonowany tekst */
@@ -201,9 +197,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .offer__cta { margin-top: 22px; }   /* „Zadzwoń i zapytaj” pod opisem oferty */
 /* Usługa: bez karty w tle — grafika stoi na jasnym „kopułkowym” tle (zielone; ksero — czerwone) i wystaje nad nie */
 .svc__art { position: relative; display: block; width: 128px; height: 128px; margin-bottom: 18px; }
-.svc__art::before { content: ""; position: absolute; left: 0; bottom: 0; width: 119px; height: 95px; border-radius: 60px 60px 0 0; background: var(--green-soft); }
-.svc--copy .svc__art::before { background: var(--red-soft); }
-.svc__art img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: left bottom; }
+.svc__art img { display: block; width: 100%; height: 100%; object-fit: contain; }   /* ikona z własnym kółkiem w tle (grafiki v2) */
 .svc p { margin-top: 6px; color: var(--muted); font-size: 15.5px; max-width: 30ch; }
 
 .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; margin-top: clamp(56px, 7vw, 88px); } /* stretch = kafelki równej wysokości */
@@ -224,43 +218,39 @@ ul { margin: 0; padding: 0; list-style: none; }
 .group a { color: var(--green-ink); overflow-wrap: anywhere; }
 .group--copy a { color: #B81F26; }
 
-/* 05 Jesteśmy blisko — dwa punkty: wybrany szeroki (adres, podpowiedź, trasa), drugi wąski i przygaszony */
+/* 07 Odwiedź nas — dwa równe kafelki punktów: adres, zdjęcie (= przycisk trasy), mapa */
 .about { position: relative; padding: var(--sec) 0; isolation: isolate; scroll-margin-top: 20px; }   /* scroll-margin: link „Jak do nas trafić” */
 /* Skośne tło jak w „Opiniach”, ale lustrzane (opada w prawo) — oddziela sekcję */
 .about::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #E6E9EC; clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%); }   /* kolor jak w „Opiniach”; 4% = łagodny skos */
-.about__head { text-align: center; }
-.about__head p { margin: 14px auto 0; color: var(--muted); max-width: 52ch; }
-.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(28px, 4vw, 44px); }
-/* Kafelek punktu: adres, budynek (przycisk trasy), mapa */
-.spot { --edge: 4px; display: flex; flex-direction: column; gap: var(--edge); padding: var(--edge); border-radius: var(--r-card); border-top: 5px solid var(--graphite); background: var(--white); box-shadow: var(--shadow); }   /* --edge = grubość białej krawędzi przy zdjęciu i mapie; grafitowa krawędź u góry jak w „Akcesoriach” */
-.spot__label { padding: 14px 14px 10px; }
-.spot__area { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--green-ink); }
-.spot__addr { margin-top: 2px; font: 800 clamp(1.6rem, 1.1rem + 1.4vw, 2.2rem)/1.1 var(--font-head); letter-spacing: -.02em; }   /* adres — wyraźnie widoczny */
-.spot__hint { display: flex; gap: 8px; margin-top: 8px; color: var(--muted); }
-.spot__hint svg { flex: none; width: 20px; height: 20px; color: var(--green-ink); }
-.spot__tile {
-  display: block; overflow: hidden; border-radius: calc(var(--r-card) - var(--edge, 0px)); background: var(--white);
-  color: var(--ink); text-decoration: none; transition: transform .3s cubic-bezier(.2,.8,.2,1);
-}
-.spot__tile:hover { transform: translateY(-3px); }
-.spot__tile:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
-.spot__media { display: block; aspect-ratio: 520 / 290; }   /* ilustracja budynku; większa druga liczba = wyższa */
-.spot__media svg { display: block; width: 100%; height: 100%; stroke: none; }
-.spot__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 68% 55%; }   /* zdjęcie lokalu (Teofilów): kadr na witrynę */
-.spot__media .spot__img--widzew { object-position: 50% 45%; }   /* kadr na szyld i witrynę */
-.spot__go {
-  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 20px;
-  background: var(--graphite); color: var(--white); font: 700 15px/1.3 var(--font-head); transition: background-color .2s;
-}
-.spot__go svg { flex: none; width: 20px; height: 20px; color: var(--lime); }
-.spot__tile:hover .spot__go { background: var(--green-ink); }
-@media (prefers-reduced-motion: reduce) { .spot__tile { transition: none; } }
-.a-sky { fill: #DCE2E7; } .a-ground { fill: #C5CBD1; } .a-wall { fill: #3A4047; } .a-band { fill: #F3F4F5; }
-.a-stripe { fill: var(--green); } .a-win { fill: #8EA2B2; } .a-red { fill: var(--red); } .a-green { fill: var(--green); }
-.a-door { fill: #A9BAC7; } .a-step { fill: #9AA1A9; } .b-wall { fill: #59626B; }
-.a-sign { fill: var(--graphite); font: 800 20px var(--font-head); letter-spacing: -.02em; }
+.about__h { text-align: center; }
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); margin-top: clamp(24px, 3.5vw, 40px); }
+/* Karta punktu: zdjęcie wejścia, dzielnica, adres, wskazówka, przycisk trasy (bez cienia i ramek) */
+.spot { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--white); }
+.spot__img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: 68% 55%; }   /* Teofilów: kadr na witrynę i wejście */
+.spot__img--widzew { object-position: 50% 45%; }   /* kadr na szyld i witrynę */
+.spot__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 24px 24px; }
+.spot__area { font-size: 14px; font-weight: 600; color: var(--green-ink); }
+.spot__addr { margin-top: 2px; font: 700 clamp(1.5rem, 1.2rem + .6vw, 1.75rem)/1.15 var(--font-head); letter-spacing: -.01em; }   /* 24–28px */
+.spot__hint { margin-top: 6px; color: var(--muted); }
+.spot__body > :nth-last-child(2) { margin-bottom: 18px; }   /* odstęp nad przyciskiem (adres albo wskazówka) */
+.spot__btn { margin-top: auto; }   /* przycisk na dole karty — w obu kartach na tej samej wysokości */
+/* Mapa na żądanie pod kartami: dyskretny przycisk, po rozwinięciu przełącznik punktów i jedna mapa */
+.mapbox { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
+.mapbox__toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer;
+  font: 600 15px/1 var(--font-body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--muted); }
+.mapbox__toggle:hover { color: var(--green-ink); }
+.mapbox__toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+.mapbox__toggle[hidden], .mapbox__panel[hidden] { display: none; }
+.mapbox__toggle svg { width: 18px; height: 18px; transition: transform .25s; }
+.mapbox__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mapbox__panel { width: 100%; margin-top: 12px; padding: 12px; border-radius: 18px; background: var(--white); }
+.mapbox__pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.mapbox__pick button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--white); cursor: pointer; font: 600 14.5px/1 var(--font-body); color: var(--ink); }
+.mapbox__pick button[aria-pressed="true"] { border-color: var(--graphite); background: var(--graphite); color: var(--white); }
+.mapbox__pick button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.mapbox__frame { display: block; width: 100%; aspect-ratio: 16 / 7; border: 0; border-radius: 10px; background: var(--bg); }
 
-/* 06 Opinie */
+/* 05 Opinie */
 .reviews { position: relative; padding: var(--sec) 0; isolation: isolate; }
 .reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #E6E9EC; clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
 .reviews__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
@@ -307,7 +297,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .reviews__all { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .dots--count { min-width: 64px; justify-content: center; font: 600 14px/1 var(--font-head); color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* 07 FAQ */
+/* 06 FAQ */
 .faq { position: relative; padding: var(--sec) 0; isolation: isolate; overflow-x: clip; }
 .faq__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: start; }
 .faq__list details { border-bottom: 1px solid var(--line); }
@@ -321,8 +311,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* 08 Kontakt */
 .contact { padding: clamp(28px, 5vw, 56px) 0 var(--sec); }   /* odstęp od skośnego tła sekcji wyżej */
-.gmap { margin: 0; overflow: hidden; border: 3px solid var(--graphite); border-radius: calc(var(--r-card) - var(--edge, 0px)); }   /* cienka grafitowa ramka; grubość = 3px */
-.gmap__frame { display: block; width: 100%; aspect-ratio: 560 / 250; border: 0; }   /* większa druga liczba = wyższa mapa */
 .contact__grid { display: grid; justify-items: center; gap: clamp(24px, 3vw, 36px); }   /* nagłówek i kafelek na środku */
 .contact__h { text-align: center; scroll-margin-top: 100px; }   /* cel linku „Kontakt” z menu; 100px = miejsce na przyklejone menu */
 .contact__card { width: 100%; max-width: 520px; padding: clamp(22px, 3vw, 32px); border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
@@ -334,8 +322,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact__card .hours { margin-top: 24px; background: var(--bg); }   /* kafelek z godzinami wewnątrz */
 .contact__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .contact__cta .btn { flex: 1 1 180px; justify-content: center; }
-.hours { width: 100%; margin-top: 10px; text-align: left; }
-.hours { margin-top: 28px; padding: 22px 24px; border-radius: 18px; background: var(--white); }
+.hours { width: 100%; margin-top: 28px; padding: 22px 24px; border-radius: 18px; background: var(--white); text-align: left; }
 .hours h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
 .hours h3 svg { width: 20px; height: 20px; color: var(--green-ink); }
 .hours dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 14px 0 0; font-size: 15.5px; }
@@ -370,7 +357,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 860px) {
   /* Na telefonie kafelki punktów jeden pod drugim */
-  .places { grid-template-columns: 1fr; gap: 24px; }
+  .places { grid-template-columns: 1fr; gap: 20px; }
+  .spot__img { height: 180px; }
+  .spot__body { padding: 16px 20px 20px; }
+  .mapbox__frame { aspect-ratio: 4 / 3; }
   .topbar { font-size: 12px; }
   .topbar__lbl, .topbar small, .topbar i { display: none; }   /* na telefonie krócej: bez „Godziny otwarcia:”, „(do świąt)” i „:00” — jedna linia */
   .topbar__inner { flex-wrap: nowrap; white-space: nowrap; }
@@ -414,7 +404,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cat__title { font-size: 1.2rem; }
   .cat__text { font-size: 12.5px; line-height: 1.3; }
   /* Zielony panel zaczyna się niżej (o połowę odstępu nad tytułem), tytuł zostaje w miejscu — telefon bardziej wystaje nad panel */
-  .cat--gsm { order: 1; grid-column: 1 / -1; aspect-ratio: auto; padding-top: 18px; }
+  .cat--gsm { order: 1; grid-column: 1 / -1; padding-top: 18px; }
   .cat--gsm .cat__body { padding: 19px 46% 26px 18px; min-height: 122px; align-content: start; }
   .cat--gsm .cat__title { font-size: 1.6rem; }
   .cat--gsm .cat__text { font-size: 14px; }
@@ -422,7 +412,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cat--gsm:hover .cat__art { transform: translateY(-6px) rotate(-3deg); }
 
   .faq__grid { grid-template-columns: 1fr; }
-  .about__media::before { inset: auto -16px -24px auto; }
 
   .dock {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr 52px; gap: 8px;
@@ -431,9 +420,8 @@ ul { margin: 0; padding: 0; list-style: none; }
     box-shadow: 0 -4px 22px rgba(198,232,58,.22), 0 -1px 0 rgba(198,232,58,.35);   /* limonkowa poświata */
     transition: transform .45s cubic-bezier(.2,.8,.2,1);
   }
-  /* Przy wejściu: światło obiega krawędź paska raz i gaśnie — pokazuje, że pasek tam jest.
-     ::before = tylko obramowanie (maska wycina środek), conic-gradient obraca się przez --dock-a. */
-  /* ::before = ostra linia światła na krawędzi, ::after = rozmyta poświata na zewnątrz (maska wycina środek paska) */
+  /* Przy wejściu: światło obiega krawędź paska raz i gaśnie — pokazuje, że pasek tam jest (conic-gradient obraca się przez --dock-a).
+     ::before = ostra linia światła na krawędzi, ::after = rozmyta poświata na zewnątrz (maska wycina środek paska) */
   .dock::before, .dock::after {
     content: ""; position: absolute; inset: 0; padding: 3px; border-radius: inherit; pointer-events: none;
     background: conic-gradient(from var(--dock-a), transparent 0 72%, var(--lime) 86%, #fff 92%, var(--lime) 96%, transparent 100%);
@@ -477,7 +465,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .dock.is-hinting .dock__swipe::after  { animation: swipe-dot   1.4s cubic-bezier(.4,0,.2,1) .5s 2 both; }
   @keyframes swipe-trail { 0% { transform: scaleY(0); opacity: 1; } 65% { transform: scaleY(.82); opacity: 1; } 100% { transform: scaleY(.82); opacity: 0; } }
   @keyframes swipe-dot   { 0% { transform: translateY(12px); opacity: 0; } 12% { opacity: 1; } 65% { transform: translateY(-96px); opacity: 1; } 100% { transform: translateY(-96px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .dock::before, .dock::after { animation: none; } .dock, .dock__toggle svg { transition: none; } .dock__swipe { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .dock__swipe { display: none; } }   /* animacje i przejścia wyłącza reguła globalna na końcu pliku */
   .dock__loc {
     display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0;
     padding: 8px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 14px; color: var(--white); text-decoration: none;
@@ -501,7 +489,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .offer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .offer__head { margin-bottom: 16px; }
   .svc__art { width: 95px; height: 95px; margin-bottom: 12px; }
-  .svc__art::before { width: 88px; height: 71px; border-radius: 44px 44px 0 0; }
   .svc h3 { font-size: 1.02rem; }
   .svc p { font-size: 14.5px; }
   .foot__grid { grid-template-columns: 1fr; }
