@@ -1,12 +1,9 @@
 /* Sellwis — style strony. Tokeny wg briefu (sellwis-koncepcja-webdesign.md). */
 :root {
   --graphite: #2B3036;
-  --graphite-2: #363C43;
   --green: #3DAA4A;        /* wypełnienia, ikony z ciemnym tekstem */
   --green-ink: #277A33;    /* zieleń do tekstu na jasnym tle (AA 4.9:1) */
-  --green-soft: #D3ECD5;
   --red: #D3262E;          /* tylko akcent ksero */
-  --red-soft: #F7D7D8;
   --lime: #C6E83A;         /* główne CTA, ciemny tekst */
   --bg: #F3F4F5;
   --white: #FFFFFF;
@@ -79,7 +76,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .topbar__inner svg { flex: none; width: 15px; height: 15px; margin-right: 8px; color: var(--on-dark); }
 .topbar__lbl { margin-right: 10px; font-weight: 600; }
 .topbar__inner > span:not(.topbar__lbl) + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 2px; border-radius: 50%; background: currentColor; opacity: .6; vertical-align: middle; }
-.topbar small { opacity: .8; font-size: 12px; }
 .topbar i { font-style: normal; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand__logo { display: block; width: auto; height: 44px; }   /* białe logo (img/logo.webp), na grafitowym tle */
@@ -207,19 +203,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .offer__head { grid-row: span 3; align-self: start; position: sticky; top: 110px; padding-right: 24px; }
 .offer__head p { margin-top: 16px; color: var(--muted); max-width: 32ch; }
 .offer__cta { margin-top: 22px; }   /* „Zadzwoń i zapytaj” pod opisem oferty */
-/* Usługa: bez karty w tle — grafika stoi na jasnym „kopułkowym” tle (zielone; ksero — czerwone) i wystaje nad nie */
-.svc__art { position: relative; display: block; width: 128px; height: 128px; margin-bottom: 18px; }
-.svc__art img { display: block; width: 100%; height: 100%; object-fit: contain; }   /* ikona z własnym kółkiem w tle (grafiki v2) */
+/* Usługa: bez karty w tle — ikona z własnym kółkiem w tle */
+.svc__art { display: block; width: 128px; height: 128px; margin-bottom: 18px; }
+.svc__art img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .svc p { margin-top: 6px; color: var(--muted); font-size: 15.5px; max-width: 30ch; }
 
 .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; margin-top: clamp(32px, 4.5vw, 56px); } /* stretch = kafelki równej wysokości */
-.group { background: var(--white); border-radius: 18px; border-top: 5px solid var(--green); box-shadow: var(--shadow); scroll-margin-top: 100px; }
-.group--acc { border-top-color: var(--graphite); }
-.group--copy { border-top-color: var(--red); }
-/* Chwilowe podświetlenie grupy po przewinięciu z kafelka (kolor jak kafelek: zielony / grafit / czerwony) */
-.group { --g: 61, 170, 74; }
-.group--acc { --g: 43, 48, 54; }
-.group--copy { --g: 211, 38, 46; }
+/* --g = kolor chwilowego podświetlenia grupy po przewinięciu z kafelka (jak kafelek: zielony / grafit / czerwony) */
+.group { --g: 61, 170, 74; background: var(--white); border-radius: 18px; border-top: 5px solid var(--green); box-shadow: var(--shadow); scroll-margin-top: 100px; }
+.group--acc { --g: 43, 48, 54; border-top-color: var(--graphite); }
+.group--copy { --g: 211, 38, 46; border-top-color: var(--red); }
 .group.is-flash { animation: group-flash 1.8s ease-out; }
 @keyframes group-flash {
   0%   { box-shadow: var(--shadow), 0 0 0 0 rgba(var(--g), .0); background: var(--white); }
@@ -240,7 +233,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .group a { color: var(--green-ink); overflow-wrap: anywhere; }
 .group--copy a { color: #B81F26; }
 
-/* 07 Odwiedź nas — dwa równe kafelki punktów: adres, zdjęcie (= przycisk trasy), mapa */
+/* 07 Jak do nas trafić — wybór punktu (przyciski) i karta punktu: zdjęcie, trasa, mapa na żądanie */
 .about { position: relative; padding: var(--sec) 0; isolation: isolate; scroll-margin-top: 20px; }   /* scroll-margin: link „Jak do nas trafić” */
 /* Skośne tło jak w „Opiniach”, ale lustrzane (opada w prawo) — oddziela sekcję */
 .about::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%); }   /* białe tło sekcji; 4% = łagodny skos */
@@ -263,7 +256,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pick__btn[aria-pressed="true"] .pick__check { opacity: 1; transform: none; }
 /* Karta punktu (biała z cienką ramką na białym tle sekcji) */
 .spots { display: grid; gap: 20px; margin-top: 12px; }
-.spots[hidden], .spot[hidden], .spot__map[hidden], .spot__maptgl[hidden] { display: none; }
+.spot[hidden], .spot__map[hidden], .spot__maptgl[hidden] { display: none; }
 .spots.is-js { display: block; overflow: hidden; }
 .spot { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
 .spots.is-js .spot__head { display: none; }   /* z JS adres jest w przycisku wyboru */
@@ -283,8 +276,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .spot__map { grid-column: 1 / -1; overflow: hidden; }
 .spot__map iframe { display: block; width: 100%; aspect-ratio: 16 / 7; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
 
-/* 05 Opinie */
-/* 04b Poznaj Sellwis: białe tło (łagodny skos u góry; dół sięga pod skos opinii, żeby nie było szarego klina),
+/* 05 Poznaj Sellwis: białe tło (łagodny skos u góry; dół sięga pod skos opinii, żeby nie było szarego klina),
    50/50 — zdjęcie po lewej, tekst po prawej wyśrodkowany pionowo; za zdjęciem miękka limonkowa plama */
 .meet { position: relative; padding: clamp(70px, 7vw, 90px) 0; isolation: isolate; }
 .meet::before { content: ""; position: absolute; inset: 0 0 -120px; z-index: -1; background: var(--white); clip-path: polygon(0 clamp(14px, 2.5vw, 36px), 100% 0, 100% 100%, 0 100%); }
@@ -306,6 +298,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .meet__body { max-width: none; }
 }
 
+/* 06 Opinie */
 .reviews { position: relative; padding: var(--sec) 0; isolation: isolate; }
 .reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #E6E9EC; clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
 .reviews__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
@@ -335,7 +328,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .rv[data-tone="1"] .rv__ava { background: var(--graphite); }
 .rv[data-tone="2"] .rv__ava { background: var(--red); }
 .carousel__track.is-jumping .rv { transition: none; }   /* cichy skok z kopii na oryginał w pętli */
-.rv__name { display: block; font: 700 1rem/1.25 var(--font-head); color: var(--ink); text-decoration: none; }
+.rv__name { display: block; font: 700 1rem/1.25 var(--font-head); color: var(--ink); }
 .rv__meta { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
 .rv__meta .stars { font-size: 13px; }
 .rv__date { white-space: nowrap; }
@@ -353,7 +346,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .reviews__all { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .dots--count { min-width: 64px; justify-content: center; font: 600 14px/1 var(--font-head); color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* 06 FAQ */
+/* 08 FAQ */
 .faq { position: relative; padding: var(--sec) 0; isolation: isolate; overflow-x: clip; }
 .faq__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: start; }
 .faq__list details { border-bottom: 1px solid var(--line); }
@@ -365,15 +358,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .faq__list p { padding: 0 0 22px; color: var(--muted); max-width: 60ch; }
 .faq__list a { color: var(--green-ink); }
 
-/* 08 Kontakt */
+/* 09 Kontakt */
 /* Kontakt jako „drugie hero”: jasne tło ze skośną górną krawędzią, 55/45, telefon z hero przechylony górą w prawo */
 .contact { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(64px, 8vw, 112px) 0 clamp(48px, 7vw, 96px); }
 .contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--white); clip-path: polygon(0 clamp(16px, 3vw, 40px), 100% 0, 100% 100%, 0 100%); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); grid-template-areas: "main device" "hours device"; gap: 28px 40px; align-items: center; }
-.contact__main { grid-area: main; }
-.contact__device { grid-area: device; }
-.hours { grid-area: hours; align-self: start; }
-.contact__main { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.contact__main { grid-area: main; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .contact__h { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); scroll-margin-top: 100px; }   /* cel linku „Kontakt” z menu */
 .contact__links { display: grid; gap: 4px; }
 .contact__links a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
@@ -383,7 +373,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact__mail { font-size: 18px; font-weight: 500; }
 .contact__mail span { min-width: 0; }
 .contact__cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hours { width: 100%; max-width: 440px; }
+.hours { grid-area: hours; align-self: start; width: 100%; max-width: 440px; }
 .hours__short { display: none; }
 .hours h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
 .hours h3 svg { width: 20px; height: 20px; color: var(--green-ink); }
@@ -396,7 +386,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Telefon w kontakcie: ten sam model co w hero (.phone), mniejszy, przechylony górą do prawej krawędzi, dołem do środka.
    Ekran skaluje się z szerokością telefonu (jednostki cqw). */
-.contact__device { display: flex; justify-content: center; }
+.contact__device { grid-area: device; display: flex; justify-content: center; }
 .phone.phone--contact { width: clamp(224px, 19vw, 274px); transform: rotate(12deg); container-type: inline-size;
   box-shadow: inset 0 0 0 2px #4A5058, 0 40px 60px -30px rgba(10,12,14,.45), 24px 50px 80px -40px rgba(10,12,14,.3); }
 .ring { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 22cqw 8cqw 12cqw; color: var(--white); text-align: center; }
@@ -407,7 +397,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .ring__status { display: grid; gap: 1.5cqw; text-wrap: balance; margin-top: 7cqw; font-size: 5.4cqw; line-height: 1.3; color: #DDE1E5; }
 .ring__status b { font: 700 7.4cqw/1.15 var(--font-head); color: var(--white); }
 .ring__status span:empty { display: none; }
-.ring__call { display: grid; justify-items: center; gap: 3cqw; margin-top: auto; color: var(--white); font-size: 5.4cqw; font-weight: 600; text-decoration: none; cursor: pointer; }
+.ring__call { display: grid; justify-items: center; gap: 3cqw; margin-top: auto; color: var(--white); font-size: 5.4cqw; font-weight: 600; text-decoration: none; }
 .ring__btn { position: relative; display: grid; place-items: center; width: 24cqw; height: 24cqw; border-radius: 50%; background: var(--lime); color: var(--ink); }
 .ring__btn svg { width: 45%; height: 45%; }
 .ring__call:focus-visible { outline: none; }
@@ -420,17 +410,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes ring-pulse { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.04); } 60% { transform: scale(1); } }
 @keyframes ring-glow { 0% { box-shadow: 0 0 0 0 rgba(198,232,58,.55); } 70%, 100% { box-shadow: 0 0 0 9cqw rgba(198,232,58,0); } }
 
-/* 09 Stopka */
+/* 10 Stopka */
 .foot { background: var(--graphite); color: var(--on-dark); padding: clamp(48px, 7vw, 80px) 0 28px; font-size: 15px; }
 .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-.foot .brand { color: var(--white); }
 .foot p { margin-top: 14px; max-width: 34ch; }
 .foot h3 { color: var(--white); font-size: 1rem; margin-bottom: 12px; }
 .foot ul { display: grid; gap: 8px; }
 .foot a { text-decoration: none; overflow-wrap: anywhere; }
 .foot a:hover { color: var(--lime); }
 .foot__bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13.5px; }
-
 
 /* Responsywność */
 @media (max-width: 1024px) {
@@ -457,13 +445,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   .phone--contact .ring__date, .phone--contact .ring__status, .phone--contact .ring__call { font-size: 7cqw; }
   .phone--contact .ring__status b { font-size: 8.6cqw; }
   .phone--contact .ring__logo { width: 40cqw; margin-top: 8cqw; }
-  /* Na telefonie kafelki punktów jeden pod drugim */
+  /* Karta punktu na telefonie: zdjęcie nad treścią */
   .spot { grid-template-columns: 1fr; }
   .spot__img { height: 160px; min-height: 0; contain: none; aspect-ratio: auto; }
   .spot__body { padding: 14px 18px 16px; }
   .spot__map iframe { aspect-ratio: 4 / 3; }
   .topbar { font-size: 12px; }
-  .topbar__lbl, .topbar small, .topbar i { display: none; }   /* na telefonie krócej: bez „Godziny otwarcia:”, „(do świąt)” i „:00” — jedna linia */
+  .topbar__lbl, .topbar i { display: none; }   /* na telefonie krócej: bez „Godziny otwarcia:” i „:00” — jedna linia */
   .topbar__inner { flex-wrap: nowrap; white-space: nowrap; }
   .topbar__inner > span:not(.topbar__lbl) + span::before { margin: 0 7px 2px; }
   .nav__toggle { display: block; }
@@ -518,7 +506,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 480px) {
   /* wąskie telefony (np. S24): godziny na całą szerokość, mały telefon pod nimi, na środku */
   .contact__grid { grid-template-columns: 1fr; grid-template-areas: "main" "hours" "device"; gap: 28px; }
-  .contact__device { justify-content: center; }
   .phone.phone--contact { width: 150px; margin: 4px 0 8px; }
 }
 

@@ -1,5 +1,5 @@
 // Sellwis — JS strony: menu mobilne, przewijanie do grup oferty, pasek godzin, FAQ, opinie i karuzela,
-// dopasowanie hero, dolny pasek kontaktu (mobile).
+// dopasowanie hero, wybór punktu i mapa, zegar i status otwarcia na ekranach telefonów.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)'); // system prosi o ograniczenie ruchu
   const hero = document.querySelector('.hero');
@@ -254,7 +254,6 @@
   const pick = document.querySelector('.pick');
   const spots = document.getElementById('punkty');
   if (pick && spots) {
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     const ease = 'cubic-bezier(.2,.8,.2,1)';
     const btns = [...pick.querySelectorAll('.pick__btn')];
     const cards = [...spots.querySelectorAll('.spot')];
@@ -271,15 +270,25 @@
       t.querySelector('span').textContent = open ? 'Ukryj mapę' : 'Pokaż mapę';
     };
 
+    // Płynna zmiana wysokości panelu. Najpierw odczyt obecnej wysokości (także w trakcie poprzedniej animacji),
+    // potem zatrzymanie tej animacji — inaczej pomiar docelowej wysokości przy szybkim klikaniu byłby zły i panel by przeskakiwał.
+    const resize = (change, ms) => {
+      const from = spots.offsetHeight;
+      spots.getAnimations().forEach((a) => a.cancel());
+      change();
+      anim(spots, [{ height: from + 'px' }, { height: spots.offsetHeight + 'px' }], ms);
+    };
+
     const select = (id, animate = true) => {
       const next = document.getElementById(id);
       if (!next) return;
-      const from = spots.offsetHeight;
-      cards.forEach((c) => { c.hidden = c !== next; });
-      setMap(next, mapOpen);
-      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === id)));
-      if (!animate) return;
-      anim(spots, [{ height: from + 'px' }, { height: spots.offsetHeight + 'px' }], 280);
+      const show = () => {
+        cards.forEach((c) => { c.hidden = c !== next; });
+        setMap(next, mapOpen);
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === id)));
+      };
+      if (!animate) return show();
+      resize(show, 280);
       anim(next, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 280);
     };
 
@@ -293,12 +302,7 @@
     cards.forEach((card) => {
       const t = card.querySelector('.spot__maptgl');
       t.hidden = false;
-      t.addEventListener('click', () => {
-        const from = spots.offsetHeight;
-        mapOpen = !mapOpen;
-        setMap(card, mapOpen);
-        anim(spots, [{ height: from + 'px' }, { height: spots.offsetHeight + 'px' }], 300);
-      });
+      t.addEventListener('click', () => resize(() => { mapOpen = !mapOpen; setMap(card, mapOpen); }, 300));
     });
   }
 
@@ -327,9 +331,9 @@
       }
     } catch (err) { week = null; }
 
-    const parts = (d) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Warsaw', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-    }).formatToParts(d).map((p) => [p.type, p.value]));
+    const partsFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const dateFmt = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', weekday: 'long', day: 'numeric', month: 'long' });
+    const parts = (d) => Object.fromEntries(partsFmt.formatToParts(d).map((p) => [p.type, p.value]));
     const hm = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
 
     const status = (day, now) => {
@@ -348,7 +352,7 @@
       const d = new Date();
       const p = parts(d);
       set('[data-clock]', `${p.hour}:${p.minute}`);
-      set('[data-clock-date]', new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', weekday: 'long', day: 'numeric', month: 'long' }).format(d));
+      set('[data-clock-date]', dateFmt.format(d));
       const [head, sub] = status(DAYS.indexOf(p.weekday), +p.hour * 60 + +p.minute);
       set('[data-status-head]', head);
       set('[data-status-sub]', sub);
