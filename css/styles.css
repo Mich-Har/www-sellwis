@@ -47,7 +47,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--lime); color: var(--ink); padding: 10px 16px; border-radius: 999px; font-weight: 600; }
 .skip:focus { top: 12px; }
 :focus-visible { outline: 3px solid var(--green-ink); outline-offset: 3px; border-radius: 6px; }
-.nav :focus-visible, .hero :focus-visible, .foot :focus-visible, .dock :focus-visible { outline-color: var(--lime); }
+.nav :focus-visible, .hero :focus-visible, .foot :focus-visible { outline-color: var(--lime); }
 
 /* Przyciski */
 .btn {
@@ -284,6 +284,28 @@ ul { margin: 0; padding: 0; list-style: none; }
 .spot__map iframe { display: block; width: 100%; aspect-ratio: 16 / 7; border: 0; border-top: 1px solid var(--line); background: var(--bg); }
 
 /* 05 Opinie */
+/* 04b Poznaj Sellwis: białe tło (łagodny skos u góry; dół sięga pod skos opinii, żeby nie było szarego klina),
+   50/50 — zdjęcie po lewej, tekst po prawej wyśrodkowany pionowo; za zdjęciem miękka limonkowa plama */
+.meet { position: relative; padding: clamp(70px, 7vw, 90px) 0; isolation: isolate; }
+.meet::before { content: ""; position: absolute; inset: 0 0 -120px; z-index: -1; background: var(--white); clip-path: polygon(0 clamp(14px, 2.5vw, 36px), 100% 0, 100% 100%, 0 100%); }
+.meet__grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: "photo ." "photo head" "photo body" "photo ."; column-gap: clamp(32px, 6vw, 88px); }
+.meet__h { grid-area: head; margin-bottom: 18px; color: var(--ink); }
+.meet__photo { grid-area: photo; position: relative; margin: 0; }
+.meet__photo::before { content: ""; position: absolute; z-index: -1; inset: 9% -5% -7% 12%; border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%; background: #EEF6C5; }   /* organiczny kształt za zdjęciem */
+.meet__frame { display: block; overflow: hidden; border-radius: var(--r-card); background: #ECEFF2; isolation: isolate; box-shadow: var(--shadow); }
+.meet__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 36% 72%; mix-blend-mode: multiply; }   /* białe tło zdjęcia poglądowego przechodzi w jasny szary ramki */
+.meet__body { grid-area: body; display: grid; gap: 14px; justify-items: start; max-width: 52ch; color: #3A3F45; }
+.meet__link { margin-top: 10px; font: 700 1rem/1.3 var(--font-head); color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.meet__arrow { display: inline-block; margin-left: 2px; color: var(--green-ink); transition: transform .2s; }
+.meet__link:hover { color: var(--green-ink); }
+.meet__link:hover .meet__arrow { transform: translateX(4px); }
+@media (max-width: 860px) {
+  .meet__grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "photo" "body"; }
+  .meet__photo { margin-bottom: 24px; }
+  .meet__photo img { aspect-ratio: 16 / 10; }   /* niższe zdjęcie = krótsza sekcja na telefonie */
+  .meet__body { max-width: none; }
+}
+
 .reviews { position: relative; padding: var(--sec) 0; isolation: isolate; }
 .reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #E6E9EC; clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
 .reviews__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
@@ -310,8 +332,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Opinie klientów: kółko z inicjałem, imię, gwiazdki, data, tekst */
 .rv__who { display: flex; align-items: center; gap: 12px; }
 .rv__ava { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 700 1rem/1 var(--font-head); color: var(--white); background: var(--green); }
-.rv:nth-child(3n+2) .rv__ava { background: var(--graphite); }
-.rv:nth-child(3n) .rv__ava { background: var(--red); }
+.rv[data-tone="1"] .rv__ava { background: var(--graphite); }
+.rv[data-tone="2"] .rv__ava { background: var(--red); }
+.carousel__track.is-jumping .rv { transition: none; }   /* cichy skok z kopii na oryginał w pętli */
 .rv__name { display: block; font: 700 1rem/1.25 var(--font-head); color: var(--ink); text-decoration: none; }
 .rv__meta { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
 .rv__meta .stars { font-size: 13px; }
@@ -408,9 +431,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .foot a:hover { color: var(--lime); }
 .foot__bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13.5px; }
 
-/* Pasek szybkiego kontaktu (mobile) */
-.dock { display: none; }
-@property --dock-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }   /* kąt światła obiegającego pasek (mobile) */
 
 /* Responsywność */
 @media (max-width: 1024px) {
@@ -493,76 +513,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cat--gsm:hover .cat__art { transform: translateY(-6px) rotate(-3deg); }
 
   .faq__grid { grid-template-columns: 1fr; }
-
-  .dock {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr 52px; gap: 8px;
-    padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: rgba(43,48,54,.94); backdrop-filter: blur(10px);
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -4px 22px rgba(198,232,58,.22), 0 -1px 0 rgba(198,232,58,.35);   /* limonkowa poświata */
-    transition: transform .45s cubic-bezier(.2,.8,.2,1);
-  }
-  /* Przy wejściu: światło obiega krawędź paska raz i gaśnie — pokazuje, że pasek tam jest (conic-gradient obraca się przez --dock-a).
-     ::before = ostra linia światła na krawędzi, ::after = rozmyta poświata na zewnątrz (maska wycina środek paska) */
-  .dock::before, .dock::after {
-    content: ""; position: absolute; inset: 0; padding: 3px; border-radius: inherit; pointer-events: none;
-    background: conic-gradient(from var(--dock-a), transparent 0 72%, var(--lime) 86%, #fff 92%, var(--lime) 96%, transparent 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    opacity: 0; animation: dock-light 1.6s linear .6s both;
-  }
-  .dock::after { inset: -16px; padding: 16px; border-radius: 34px 34px 0 0; filter: blur(7px) brightness(1.2); }
-  @keyframes dock-light {
-    0%   { --dock-a: 0deg;   opacity: 0; }
-    8%   { opacity: 1; }
-    80%  { opacity: 1; }
-    100% { --dock-a: 360deg; opacity: 0; }
-  }
-  .dock.is-hidden { transform: translateY(100%); }
-
-  /* Przycisk ukrycia: języczek na środku górnej krawędzi (zostaje widoczny po schowaniu paska) */
-  .dock__toggle {
-    position: absolute; left: 50%; top: -24px; transform: translateX(-50%); width: 56px; height: 24px; padding: 0; border: 0;
-    display: grid; place-items: center; border-radius: 12px 12px 0 0; background: rgba(43,48,54,.94); color: var(--lime); cursor: pointer;
-    box-shadow: 0 -4px 14px rgba(198,232,58,.22);
-  }
-  .dock__toggle svg { width: 20px; height: 20px; transition: transform .3s; }
-  .dock.is-hidden .dock__toggle svg { transform: rotate(180deg); }
-
-  /* Po schowaniu paska: czerwony „ślad palca” — smuga przesuwa się z dołu ekranu w górę przez strzałkę (2 razy),
-     pokazuje, że pasek można wyciągnąć. Klasę .is-hinting dodaje JS na kilka sekund. */
-  .dock__swipe { position: absolute; left: 50%; bottom: 100%; width: 24px; height: 130px; margin-left: -12px; pointer-events: none; opacity: 0; }
-  .dock.is-hinting .dock__swipe { opacity: 1; }
-  .dock__swipe::before, .dock__swipe::after { content: ""; position: absolute; left: 50%; bottom: 0; }
-  .dock__swipe::before {   /* smuga (ślad) */
-    width: 12px; height: 100%; margin-left: -6px; border-radius: 999px; filter: blur(1.5px);
-    background: linear-gradient(to top, rgba(229,57,53,0), rgba(229,57,53,.55) 55%, rgba(229,57,53,.95));
-    transform-origin: 50% 100%; transform: scaleY(0);
-  }
-  .dock__swipe::after {    /* opuszek palca */
-    width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
-    background: rgba(229,57,53,.95); box-shadow: 0 0 0 5px rgba(229,57,53,.25), 0 0 18px rgba(229,57,53,.8); opacity: 0;
-  }
-  .dock.is-hinting .dock__swipe::before { animation: swipe-trail 1.4s cubic-bezier(.4,0,.2,1) .5s 2 both; }
-  .dock.is-hinting .dock__swipe::after  { animation: swipe-dot   1.4s cubic-bezier(.4,0,.2,1) .5s 2 both; }
-  @keyframes swipe-trail { 0% { transform: scaleY(0); opacity: 1; } 65% { transform: scaleY(.82); opacity: 1; } 100% { transform: scaleY(.82); opacity: 0; } }
-  @keyframes swipe-dot   { 0% { transform: translateY(12px); opacity: 0; } 12% { opacity: 1; } 65% { transform: translateY(-96px); opacity: 1; } 100% { transform: translateY(-96px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .dock__swipe { display: none; } }   /* animacje i przejścia wyłącza reguła globalna na końcu pliku */
-  .dock__loc {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0;
-    padding: 8px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 14px; color: var(--white); text-decoration: none;
-  }
-  .dock__addr { font-size: 13.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dock__addr small { display: block; font-size: 12px; font-weight: 500; color: var(--on-dark); overflow: hidden; text-overflow: ellipsis; }
-  .dock__go {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
-    background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 700;
-  }
-  .dock__go svg { width: 16px; height: 16px; }
-  .dock__call {
-    display: grid; place-items: center; border-radius: 14px; background: var(--green-ink); color: var(--white);
-  }
-  .dock__call svg { width: 22px; height: 22px; }
-  body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 480px) {

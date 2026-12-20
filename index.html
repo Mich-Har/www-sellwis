@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=112">
+  <link rel="stylesheet" href="css/styles.css?v=118">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,7 +42,6 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4.5c0-.8.7-1.5 1.5-1.5h2l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 12l4 1.5v2c0 .8-.7 1.5-1.5 1.5A14.5 14.5 0 0 1 5 4.5Z"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
@@ -221,6 +220,21 @@
     </div>
   </section>
 
+  <!-- 04b POZNAJ SELLWIS — krótko o firmie. Zdjęcie POGLĄDOWE (img/hero-photo.webp) — do podmiany na prawdziwe zdjęcie z serwisu. -->
+  <section class="meet" aria-labelledby="poznaj-h">
+    <div class="wrap meet__grid">
+      <h2 class="meet__h" id="poznaj-h">Poznaj Sellwis</h2>
+      <figure class="meet__photo">
+        <span class="meet__frame"><img src="img/hero-photo.webp" alt="Serwisant odkręca podzespoły w otwartym smartfonie" width="1774" height="887" loading="lazy" decoding="async"></span>
+      </figure>
+      <div class="meet__body">
+        <p>Jesteśmy lokalnym serwisem telefonów w Łodzi. Naprawiamy smartfony, pomagamy dobrać akcesoria i realizujemy usługi ksero oraz druku.</p>
+        <p>Stawiamy na uczciwą diagnozę, jasne zasady i indywidualne podejście. Zależy nam, żebyś wiedział, co naprawiamy, ile to kosztuje i kiedy możesz odebrać swój sprzęt.</p>
+        <a class="meet__link" href="#o-nas">Zobacz, gdzie nas znajdziesz <span class="meet__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- 05 OPINIE — js/main.js wczytuje data/reviews.json i buduje z niego karty (tylko imię, kółko z inicjałem).
        Poniższe streszczenia to zapas, gdy pliku brak. Wzór karty generowanej przez JS:
        <li class="rv"><div class="rv__who"><span class="rv__ava" aria-hidden="true">E</span><div><strong class="rv__name">Elwira</strong>
@@ -250,8 +264,8 @@
         <div class="dots" aria-hidden="true"></div>
         <button type="button" class="round" data-next aria-label="Następna"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
-      <!-- Wypełniane z reviews.json: „38 z 187 opinii z Google” + link do wszystkich -->
-      <p class="reviews__note" hidden><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><span class="reviews__shown"></span> z <span class="reviews__total"></span> z Google.</span> <a class="reviews__all" href="#" target="_blank" rel="noopener">Zobacz wszystkie</a></p>
+      <!-- Link „Zobacz wszystkie” do opinii w Google (adres z reviews.json) -->
+      <p class="reviews__note" hidden><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><a class="reviews__all" href="#" target="_blank" rel="noopener">Zobacz wszystkie</a></p>
     </div>
   </section>
 
@@ -379,23 +393,6 @@
   </div>
 </footer>
 
-<!-- Pasek na dole (mobile): 2 punkty, każdy z adresem i przyciskiem trasy + telefon. PUNKT 2: adres tymczasowy -->
-<div class="dock" id="dock" aria-label="Szybki kontakt">
-  <button class="dock__toggle" type="button" aria-controls="dock" aria-expanded="true" aria-label="Ukryj pasek kontaktu">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-  <span class="dock__swipe" aria-hidden="true"></span>
-  <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Traktorowa+56%2C+91-129+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener">
-    <span class="dock__addr">Traktorowa 56<small>Łódź, Teofilów</small></span>
-    <span class="dock__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Trasa</span>
-  </a>
-  <a class="dock__loc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Widzewska+24%2C+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener">
-    <span class="dock__addr">Widzewska 24<small>Łódź, Widzew</small></span>
-    <span class="dock__go"><svg aria-hidden="true"><use href="#i-route"/></svg>Trasa</span>
-  </a>
-  <a class="dock__call" href="tel:+48609701055" aria-label="Zadzwoń: 609 701 055"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
-</div>
-
-<script src="js/main.js?v=38" defer></script>
+<script src="js/main.js?v=41" defer></script>
 </body>
 </html>
