@@ -117,7 +117,7 @@
     }));
     track.setAttribute('aria-label', 'Opinie klientów z Map Google');
 
-    // Pod karuzelą: logo Google + „Zobacz wszystkie” (link do wizytówki)
+    // Pod karuzelą: napis „Google” jako link do wszystkich opinii (wizytówka)
     const note = document.querySelector('.reviews__note');
     const score = document.querySelector('.reviews .score');
     if (note) {
@@ -134,18 +134,13 @@
   // Karuzela opinii: pętla bez końca — przed i za listą stoją kopie kart; gdy przewijanie zatrzyma się na kopii,
   // karuzela po cichu przeskakuje na ten sam oryginał. Do tego automatyczne przewijanie co AUTOPLAY_MS:
   // stoi, gdy kursor jest nad opiniami, fokus z klawiatury jest w karuzeli, karta jest w tle albo poza ekranem,
-  // a przy „ogranicz ruch” w systemie w ogóle się nie włącza. Przyciski, klawiatura i licznik „3 / 38” jak wcześniej.
-  const AUTOPLAY_MS = 4000;
+  // a przy „ogranicz ruch” w systemie w ogóle się nie włącza. Strzałki po bokach karty i klawiatura.
+  const AUTOPLAY_MS = 5000;
   const initCarousel = (root) => {
     const track = root.querySelector('.carousel__track');
     const real = [...track.children];
     const n = real.length;
     if (!n) return;
-    const dots = root.querySelector('.dots');
-    const many = n > 8;
-    dots.classList.toggle('dots--count', many);
-    dots.innerHTML = many ? '' : real.map(() => '<span></span>').join('');
-    const dotEls = [...dots.children];
     const loop = n > 1;
     const copy = (c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.inert = true; return k; };
     if (loop) { track.prepend(...real.map(copy)); track.append(...real.map(copy)); }
@@ -164,10 +159,7 @@
     };
     const paint = () => {
       const i = current();
-      const r = (((i - base) % n) + n) % n; // numer opinii 0…n-1, także na kopiach
       cards.forEach((c, j) => c.classList.toggle('is-active', j === i));
-      dotEls.forEach((d, j) => d.classList.toggle('on', j === r));
-      if (many) dots.textContent = `${r + 1} / ${n}`;
     };
     const go = (i) => {
       const c = cards[Math.max(0, Math.min(cards.length - 1, i))];

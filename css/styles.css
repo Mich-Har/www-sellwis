@@ -308,9 +308,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stars { color: var(--green); letter-spacing: 2px; font-size: 16px; }
 .score__link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
-.carousel { margin-top: 33px; }   /* sekcja opinii zmniejszona o ok. 25% */
+.carousel { --card: min(405px, 82vw); position: relative; margin-top: 33px; }   /* --card = szerokość karty opinii; sekcja zmniejszona o ok. 25% */
 .carousel__track {
-  --card: min(405px, 82vw);   /* szerokość karty opinii */
   position: relative; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   padding: 8px calc((100% - var(--card)) / 2) 28px;
 }
@@ -333,18 +332,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 .rv__meta .stars { font-size: 13px; }
 .rv__date { white-space: nowrap; }
 .rv .rv__text { margin-top: 14px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
-.carousel__ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }
-.round { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--graphite); color: var(--white); cursor: pointer; }
-.round svg { width: 20px; height: 20px; }
-.round:hover { background: #3A4148; }
-.dots { display: flex; gap: 8px; }
-.dots span { width: 7px; height: 7px; border-radius: 50%; background: #B7BDC3; transition: width .2s, background-color .2s; }
-.dots span.on { width: 22px; border-radius: 4px; background: var(--graphite); }
+/* Strzałki przy lewej i prawej krawędzi ekranu, białe jak karty opinii; pasek na całą wysokość kart, klikalne są tylko przyciski */
+.carousel__ctrl { position: absolute; z-index: 2; top: 8px; bottom: 28px; left: 0; right: 0; padding-inline: clamp(8px, 2vw, 28px); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.round { position: relative; pointer-events: auto; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F4F5F6; color: #5A6068; cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.9), 0 6px 18px -4px rgba(10,12,14,.22); }   /* jasne kółko z białą obwódką (efekt „wcięcia” w kartę) */
+.round::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; }   /* pole dotyku 48 px */
+.round svg { width: 18px; height: 18px; }
+/* Komputer: strzałki jako pasy przy krawędziach ekranu na wysokość kart (z kółkiem w środku) — tło sekcji zanika ku środkowi,
+   więc przykrywają tylko ucięte karty z boku, a nie czytelne opinie */
+@media (min-width: 861px) {
+  .carousel__ctrl { padding-inline: 0; align-items: stretch; }
+  .round { width: clamp(56px, 6vw, 96px); height: auto; border-radius: 0; box-shadow: none; color: var(--ink);
+    background: linear-gradient(to right, #E6E9EC 40%, rgba(230,233,236,0)); }
+  .round[data-next] { background: linear-gradient(to left, #E6E9EC 40%, rgba(230,233,236,0)); }
+  .round::before { display: none; }
+  /* w pasie to samo kółko co na telefonie: jasne, z białą obwódką */
+  .round svg { box-sizing: border-box; width: 42px; height: 42px; padding: 12px; border-radius: 50%; background: #F4F5F6; color: #5A6068;
+    box-shadow: 0 0 0 6px rgba(255,255,255,.9), 0 6px 18px -4px rgba(10,12,14,.22); }
+}
 .reviews__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin-top: 18px; font-size: 14.5px; color: var(--muted); }
 .reviews__note[hidden] { display: none; }
-.g-logo { flex: none; width: 18px; height: 18px; }
-.reviews__all { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.dots--count { min-width: 64px; justify-content: center; font: 600 14px/1 var(--font-head); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* Napis „Google” w kolorach marki (zwykły tekst w foncie nagłówków — przybliżenie logo, bez pobierania grafiki) */
+.g-word { font: 600 19px/1 var(--font-head); letter-spacing: -.03em; }
+.g-word span:nth-child(1), .g-word span:nth-child(4) { color: #4285F4; }
+.g-word span:nth-child(2), .g-word span:nth-child(6) { color: #EA4335; }
+.g-word span:nth-child(3) { color: #FBBC05; }
+.g-word span:nth-child(5) { color: #34A853; }
+.reviews__all { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: none; }   /* sam napis „Google” jako link */
 
 /* 08 FAQ */
 .faq { position: relative; padding: var(--sec) 0; isolation: isolate; overflow-x: clip; }
